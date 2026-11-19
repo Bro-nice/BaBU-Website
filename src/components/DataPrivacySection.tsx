@@ -1,61 +1,65 @@
 import React from "react";
-import { ShieldCheck, Cloud, Download, WifiOff } from "lucide-react";
+import { Cloud, Download, WifiOff } from "lucide-react";
 
 export const DataPrivacySection: React.FC = () => {
+  const pillars = [
+    {
+      icon: Cloud,
+      title: "Auto-Syncs to Google Drive",
+      body: "Your journal stays backed up inside your own private cloud. No proprietary lock-in; every entry remains in your hands.",
+    },
+    {
+      icon: Download,
+      title: "Download Anytime",
+      body: "Export your complete reflection history, daily scores, and coaching notes as clean JSON, Markdown, or PDF in one click.",
+    },
+    {
+      icon: WifiOff,
+      title: "Works Offline",
+      body: "Reflect anywhere—on flights, commutes, or in deep focus mode. Drafts save locally and sync seamlessly once you reconnect.",
+    },
+  ];
+
   return (
-    <section id="privacy" className="py-20 sm:py-28 bg-[#F4EEE5] border-y border-[#E6DDCF]">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
-        {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto space-y-3">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E6DDCF] text-[#5C5446] text-xs font-semibold uppercase tracking-wider">
-            <ShieldCheck className="w-3.5 h-3.5 text-[#B69168]" />
-            <span>Uncompromising Sovereignty</span>
+    <section
+      id="privacy"
+      className="relative z-10 py-20 sm:py-28 bg-[#F2ECE1]/80 backdrop-blur-[2px] border-y border-[#E4DACA]"
+    >
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[#DFD4C1] pb-8">
+          <div className="max-w-xl space-y-3">
+            <span className="text-xs font-semibold text-[#9E7447] tracking-wide block">
+              Data Sovereignty
+            </span>
+            <h2 className="font-serif-gelasio text-3xl sm:text-4xl lg:text-5xl font-bold text-[#241F1A] tracking-tight">
+              Your Data. Your Rules.
+            </h2>
           </div>
-          <h2 className="font-serif-gelasio text-3xl sm:text-5xl font-bold text-[#2C2721] tracking-tight">
-            Your Data. Your Rules.
-          </h2>
-          <p className="font-serif-gelasio text-lg sm:text-xl text-[#786F63] italic">
-            Your reflections are yours — always. BaBU keeps you in complete control.
+          <p className="font-serif-gelasio text-base sm:text-lg text-[#544C41] italic max-w-md">
+            Your reflections belong solely to you—never sold, never locked away.
           </p>
         </div>
 
-        {/* 3 Privacy & Storage Pillars from Gamma Slide 7 */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="bg-[#FFFFFF] rounded-2xl p-7 border border-[#E6DDCF] shadow-xs space-y-4 hover:border-[#B69168] transition-colors">
-            <div className="w-12 h-12 rounded-xl bg-[#F9F6F0] border border-[#E6DDCF] flex items-center justify-center text-[#B69168]">
-              <Cloud className="w-6 h-6" />
-            </div>
-            <h3 className="font-serif-gelasio font-bold text-xl text-[#2C2721]">
-              Auto-Syncs to Google Drive
-            </h3>
-            <p className="text-xs sm:text-sm text-[#786F63] leading-relaxed">
-              Your journal, always safely backed up in your own private cloud. No mysterious proprietary lock-in; your entries belong to you.
-            </p>
-          </div>
-
-          <div className="bg-[#FFFFFF] rounded-2xl p-7 border border-[#E6DDCF] shadow-xs space-y-4 hover:border-[#B69168] transition-colors">
-            <div className="w-12 h-12 rounded-xl bg-[#F9F6F0] border border-[#E6DDCF] flex items-center justify-center text-[#B69168]">
-              <Download className="w-6 h-6" />
-            </div>
-            <h3 className="font-serif-gelasio font-bold text-xl text-[#2C2721]">
-              Download Anytime
-            </h3>
-            <p className="text-xs sm:text-sm text-[#786F63] leading-relaxed">
-              Own your data. Export your entire history, scores, and reflections as clean JSON, Markdown, or PDF anytime with a single click.
-            </p>
-          </div>
-
-          <div className="bg-[#FFFFFF] rounded-2xl p-7 border border-[#E6DDCF] shadow-xs space-y-4 hover:border-[#B69168] transition-colors">
-            <div className="w-12 h-12 rounded-xl bg-[#F9F6F0] border border-[#E6DDCF] flex items-center justify-center text-[#B69168]">
-              <WifiOff className="w-6 h-6" />
-            </div>
-            <h3 className="font-serif-gelasio font-bold text-xl text-[#2C2721]">
-              Works Offline
-            </h3>
-            <p className="text-xs sm:text-sm text-[#786F63] leading-relaxed">
-              Write now wherever you are—on flights, commutes, or in deep focus mode. BaBU saves drafts locally and seamlessly syncs when you re-connect.
-            </p>
-          </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          {pillars.map((pillar) => {
+            const Icon = pillar.icon;
+            return (
+              <div
+                key={pillar.title}
+                className="bg-[#FFFFFF]/95 rounded-2xl p-7 border border-[#E4DACA] space-y-4"
+              >
+                <div className="w-10 h-10 rounded-xl bg-[#FAF7F2] border border-[#EDE5D8] flex items-center justify-center text-[#9E7447]">
+                  <Icon className="w-5 h-5" />
+                </div>
+                <h3 className="font-serif-gelasio font-bold text-xl text-[#241F1A]">
+                  {pillar.title}
+                </h3>
+                <p className="text-sm text-[#544C41] leading-relaxed">
+                  {pillar.body}
+                </p>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

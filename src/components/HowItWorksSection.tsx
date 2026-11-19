@@ -1,106 +1,107 @@
 import React from "react";
-import { PenLine, Award, Target, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 export const HowItWorksSection: React.FC = () => {
+  const steps = [
+    {
+      num: "01",
+      title: "Write Your Day",
+      body: "Use natural language, bullet points, or brief evening notes. BaBU reads everything—from deep study and workouts to unexpected delays—without rigid templates.",
+      sampleLabel: "Input",
+      sampleContent:
+        "\"Studied 3 hours, walked outside, got sidetracked by videos for an hour before wrapping up.\"",
+      darkSample: false,
+    },
+    {
+      num: "02",
+      title: "Get Your DayScore",
+      body: "Receive one calibrated score from 0 to 100 that evaluates the whole day together—highlighting a genuine strength and pinpointing where focus drifted.",
+      sampleLabel: "Score · Strong Day",
+      sampleContent: "78 / 100",
+      darkSample: false,
+    },
+    {
+      num: "03",
+      title: "Tomorrow's Challenge",
+      body: "Walk away with one realistic, achievable adjustment tailored specifically to your day so momentum compounds naturally without burnout.",
+      sampleLabel: "Next Step",
+      sampleContent: "\"Start morning revision 15 minutes earlier\"",
+      darkSample: true,
+    },
+  ];
+
   return (
-    <section id="how-it-works" className="py-20 sm:py-28 bg-[#F9F6F0]">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+    <section id="how-it-works" className="relative z-10 py-20 sm:py-28">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto space-y-3">
-          <span className="text-xs font-bold text-[#B69168] uppercase tracking-widest font-mono">
-            Daily Routine
-          </span>
-          <h2 className="font-serif-gelasio text-3xl sm:text-5xl font-bold text-[#2C2721] tracking-tight">
-            Your AI Coach Understands You
-          </h2>
-          <p className="text-sm sm:text-base text-[#786F63] leading-relaxed">
-            Reflecting on your day takes under 3 minutes, giving you complete clarity before you rest.
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[#E4DACA] pb-8">
+          <div className="max-w-2xl space-y-3">
+            <span className="text-xs font-semibold text-[#9E7447] tracking-wide block">
+              Daily Routine
+            </span>
+            <h2 className="font-serif-gelasio text-3xl sm:text-4xl lg:text-5xl font-bold text-[#241F1A] tracking-tight">
+              Three minutes for clear perspective
+            </h2>
+          </div>
+          <p className="text-sm sm:text-base text-[#544C41] max-w-md leading-relaxed">
+            Your AI reflection partner reads between the lines to give you calm, honest clarity before you rest.
           </p>
         </div>
 
-        {/* 3 Step Process from Gamma Slide 3 */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
-          {/* Step 1 */}
-          <div className="bg-[#FFFFFF] rounded-3xl p-8 border border-[#E6DDCF] shadow-sm relative flex flex-col justify-between space-y-6">
-            <div className="space-y-4">
-              <div className="flex items-center justify-between">
-                <div className="w-12 h-12 rounded-2xl bg-[#EDE5D8] flex items-center justify-center text-[#2C2721]">
-                  <PenLine className="w-6 h-6" />
-                </div>
-                <span className="font-serif-gelasio text-3xl font-bold text-[#D3C5B6]">
-                  01
+        {/* 3-Step Progression */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          {steps.map((step) => (
+            <div
+              key={step.num}
+              className="bg-[#FFFFFF]/95 rounded-2xl p-7 border border-[#E4DACA] flex flex-col justify-between space-y-6"
+            >
+              <div className="space-y-4">
+                <span className="font-serif-gelasio text-4xl font-bold text-[#D5C7B2] block leading-none tabular-nums">
+                  {step.num}
                 </span>
+                <h3 className="font-serif-gelasio font-bold text-2xl text-[#241F1A]">
+                  {step.title}
+                </h3>
+                <p className="text-sm text-[#544C41] leading-relaxed">
+                  {step.body}
+                </p>
               </div>
-              <h3 className="font-serif-gelasio font-bold text-2xl text-[#2C2721]">
-                Write Your Day
-              </h3>
-              <p className="text-xs sm:text-sm text-[#786F63] leading-relaxed">
-                BaBU reads it like a mentor — no judgment, just insight. Use raw bullet points, slang, emojis, or quick thoughts. Everything from workouts to procrastination is analyzed in context.
-              </p>
-            </div>
-            <div className="p-3 bg-[#F9F6F0] rounded-xl border border-[#E6DDCF] text-[11px] text-[#5C5446] italic">
-              "Studied 3 hours, walked dog, ended up binge-watching for 90 minutes..."
-            </div>
-          </div>
 
-          {/* Step 2 */}
-          <div className="bg-[#FFFFFF] rounded-3xl p-8 border border-[#E6DDCF] shadow-sm relative flex flex-col justify-between space-y-6">
-            <div className="space-y-4">
-              <div className="flex items-center justify-between">
-                <div className="w-12 h-12 rounded-2xl bg-[#EDE5D8] flex items-center justify-center text-[#2C2721]">
-                  <Award className="w-6 h-6" />
-                </div>
-                <span className="font-serif-gelasio text-3xl font-bold text-[#D3C5B6]">
-                  02
+              <div
+                className={`p-4 rounded-xl text-xs leading-relaxed ${
+                  step.darkSample
+                    ? "bg-[#241F1A] text-[#FAF7F2]"
+                    : "bg-[#FAF7F2] border border-[#EDE5D8] text-[#3A332A]"
+                }`}
+              >
+                <span
+                  className={`block text-[11px] font-medium mb-1 ${
+                    step.darkSample ? "text-[#DFCFAF]" : "text-[#665D50]"
+                  }`}
+                >
+                  {step.sampleLabel}
+                </span>
+                <span
+                  className={
+                    step.num === "02"
+                      ? "font-serif-gelasio text-base font-bold tabular-nums text-[#241F1A]"
+                      : "italic"
+                  }
+                >
+                  {step.sampleContent}
                 </span>
               </div>
-              <h3 className="font-serif-gelasio font-bold text-2xl text-[#2C2721]">
-                Get Your DayScore
-              </h3>
-              <p className="text-xs sm:text-sm text-[#786F63] leading-relaxed">
-                0–100 + personalized growth tips, every single day. Evaluates the day as one complete unit. Identifies genuine strengths and spotlights where energy was leaked.
-              </p>
             </div>
-            <div className="p-3 bg-[#F9F6F0] rounded-xl border border-[#E6DDCF] text-[11px] text-[#5C5446] flex items-center justify-between font-semibold">
-              <span>Score: 78 / 100</span>
-              <span className="text-[#B69168]">Strong Day ✨</span>
-            </div>
-          </div>
-
-          {/* Step 3 */}
-          <div className="bg-[#FFFFFF] rounded-3xl p-8 border border-[#E6DDCF] shadow-sm relative flex flex-col justify-between space-y-6">
-            <div className="space-y-4">
-              <div className="flex items-center justify-between">
-                <div className="w-12 h-12 rounded-2xl bg-[#EDE5D8] flex items-center justify-center text-[#2C2721]">
-                  <Target className="w-6 h-6" />
-                </div>
-                <span className="font-serif-gelasio text-3xl font-bold text-[#D3C5B6]">
-                  03
-                </span>
-              </div>
-              <h3 className="font-serif-gelasio font-bold text-2xl text-[#2C2721]">
-                Tomorrow's Challenge
-              </h3>
-              <p className="text-xs sm:text-sm text-[#786F63] leading-relaxed">
-                AI-powered micro-goals crafted just for you. Realistic, achievable, high-impact challenges designed to build progressive discipline and momentum tomorrow.
-              </p>
-            </div>
-            <div className="p-3 bg-[#2C2721] rounded-xl text-[#F9F6F0] text-[11px] flex items-center justify-between">
-              <span>"Start revision 15m earlier"</span>
-              <span className="text-[#D4A373] font-bold">+20 Gems</span>
-            </div>
-          </div>
+          ))}
         </div>
 
-        {/* Action button pointing to dayscore.ai.studio */}
-        <div className="text-center pt-4">
+        {/* Quiet Action Link */}
+        <div className="pt-2 flex justify-center md:justify-start">
           <a
-            href="https://dayscore.ai.studio"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-sm font-bold text-[#2C2721] hover:text-[#B69168] underline underline-offset-4 transition-colors"
+            href="#demo"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-[#241F1A] hover:text-[#9E7447] underline underline-offset-4 transition-colors"
           >
-            <span>Start your first reflection now at dayscore.ai.studio</span>
+            <span>Test this three-step loop in the live sandbox below</span>
             <ArrowRight className="w-4 h-4" />
           </a>
         </div>

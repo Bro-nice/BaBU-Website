@@ -1,110 +1,115 @@
 import React from "react";
-import { TrendingUp, Sparkles, HeartPulse, Route, Check, Zap, Gift, ShieldAlert } from "lucide-react";
+import { TrendingUp, HeartPulse, Route, Gift, Zap, Compass } from "lucide-react";
 
 export const EvolvesAndCommunitySection: React.FC = () => {
+  const mentorshipItems = [
+    {
+      icon: TrendingUp,
+      title: "Real-Time Coaching",
+      body: "Adapts to your pace and energy across seasons—whether ramping up for exams or recovering from exhaustion.",
+    },
+    {
+      icon: HeartPulse,
+      title: "Academic + Mental Health",
+      body: "Sustainable achievement requires restorative sleep, physical movement, emotional clarity, and self-compassion.",
+    },
+    {
+      icon: Route,
+      title: "Adaptive Growth Paths",
+      body: "As your semesters and priorities shift, BaBU adjusts tomorrow's challenges to match your real commitments.",
+    },
+  ];
+
+  const communityHighlights = [
+    {
+      icon: Gift,
+      title: "Free Forever",
+      body: "No credit card or paywall—open access to honest daily reflection.",
+    },
+    {
+      icon: Zap,
+      title: "Zero Friction",
+      body: "Write naturally in under three minutes at dayscore.ai.studio.",
+    },
+    {
+      icon: Compass,
+      title: "Context-First Engine",
+      body: "Evaluates effort, intent, and obstacles—not mechanical checklists.",
+    },
+  ];
+
   return (
-    <section className="py-20 sm:py-28 bg-[#F9F6F0]">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
-        {/* Mentor Evolves (Gamma Slide 8) */}
-        <div className="space-y-12">
-          <div className="text-center max-w-2xl mx-auto space-y-3">
-            <span className="text-xs font-bold text-[#B69168] uppercase tracking-widest font-mono">
+    <section className="relative z-10 py-20 sm:py-28">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+        {/* Adaptive Mentorship */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <div className="lg:col-span-5 space-y-3">
+            <span className="text-xs font-semibold text-[#9E7447] tracking-wide block">
               Adaptive Mentorship
             </span>
-            <h2 className="font-serif-gelasio text-3xl sm:text-5xl font-bold text-[#2C2721] tracking-tight">
-              Your AI Mentor Evolves With You
+            <h2 className="font-serif-gelasio text-3xl sm:text-4xl font-bold text-[#241F1A] tracking-tight">
+              An AI mentor that grows alongside you
             </h2>
-            <p className="text-sm sm:text-base text-[#786F63] leading-relaxed">
-              Unlike static journaling prompts that ask the same stale questions, BaBU evolves its lens as your life and seasons shift.
+            <p className="text-sm sm:text-base text-[#544C41] leading-relaxed">
+              Static journaling prompts repeat the same stale questions. BaBU shifts its guidance as your life, workload, and goals evolve.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-[#FFFFFF] rounded-2xl p-7 border border-[#E6DDCF] shadow-xs space-y-4">
-              <div className="w-12 h-12 rounded-xl bg-[#F9F6F0] border border-[#E6DDCF] flex items-center justify-center text-[#B69168]">
-                <TrendingUp className="w-6 h-6" />
-              </div>
-              <h3 className="font-serif-gelasio font-bold text-xl text-[#2C2721]">
-                Real-Time Coaching
-              </h3>
-              <p className="text-xs sm:text-sm text-[#786F63] leading-relaxed">
-                Adapts to your unique rhythm and patterns as you grow. Whether you are ramping up for finals or recovering from fatigue, feedback reflects where you stand today.
-              </p>
-            </div>
-
-            <div className="bg-[#FFFFFF] rounded-2xl p-7 border border-[#E6DDCF] shadow-xs space-y-4">
-              <div className="w-12 h-12 rounded-xl bg-[#F9F6F0] border border-[#E6DDCF] flex items-center justify-center text-[#B69168]">
-                <HeartPulse className="w-6 h-6" />
-              </div>
-              <h3 className="font-serif-gelasio font-bold text-xl text-[#2C2721]">
-                Academic + Mental Health
-              </h3>
-              <p className="text-xs sm:text-sm text-[#786F63] leading-relaxed">
-                Holistic support in one single place. High achievement is impossible without healthy rest, nutrition, emotional clarity, and psychological safety.
-              </p>
-            </div>
-
-            <div className="bg-[#FFFFFF] rounded-2xl p-7 border border-[#E6DDCF] shadow-xs space-y-4">
-              <div className="w-12 h-12 rounded-xl bg-[#F9F6F0] border border-[#E6DDCF] flex items-center justify-center text-[#B69168]">
-                <Route className="w-6 h-6" />
-              </div>
-              <h3 className="font-serif-gelasio font-bold text-xl text-[#2C2721]">
-                Growth Paths That Adapt
-              </h3>
-              <p className="text-xs sm:text-sm text-[#786F63] leading-relaxed">
-                Your goals change over semesters. BaBU adjusts tomorrow's challenges and reflections to match your shifting ambitions and commitments.
-              </p>
-            </div>
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-6">
+            {mentorshipItems.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.title}
+                  className="bg-[#FFFFFF]/95 rounded-2xl p-6 border border-[#E4DACA] space-y-3"
+                >
+                  <div className="w-9 h-9 rounded-lg bg-[#FAF7F2] border border-[#EDE5D8] flex items-center justify-center text-[#9E7447]">
+                    <Icon className="w-4 h-4" />
+                  </div>
+                  <h3 className="font-serif-gelasio font-bold text-lg text-[#241F1A]">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[#544C41] leading-relaxed">
+                    {item.body}
+                  </p>
+                </div>
+              );
+            })}
           </div>
         </div>
 
-        {/* Thousands of Students Are Already Growing (Gamma Slide 9) */}
-        <div className="bg-[#FFFFFF] rounded-3xl border border-[#E6DDCF] p-8 sm:p-12 shadow-sm space-y-10">
-          <div className="text-center max-w-2xl mx-auto space-y-3">
-            <h3 className="font-serif-gelasio text-3xl sm:text-4xl font-bold text-[#2C2721]">
-              Thousands of Students Are Already Growing
-            </h3>
-            <p className="text-sm text-[#786F63]">
-              Join the movement. Thousands of students are already scoring, growing, and winning every single day.
-            </p>
+        {/* Community Guarantee Strip */}
+        <div className="bg-[#FFFFFF]/95 rounded-2xl border border-[#E4DACA] p-7 sm:p-10 space-y-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#EDE5D8] pb-6">
+            <div className="space-y-1.5">
+              <h3 className="font-serif-gelasio text-2xl sm:text-3xl font-bold text-[#241F1A]">
+                Built for students and lifelong learners
+              </h3>
+              <p className="text-sm text-[#544C41]">
+                Thousands of learners use daily reflection to build steadier focus and kinder self-accountability.
+              </p>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="p-6 rounded-2xl bg-[#F9F6F0] border border-[#E6DDCF] text-center space-y-2">
-              <div className="w-10 h-10 rounded-full bg-[#EDE5D8] flex items-center justify-center mx-auto text-[#2C2721]">
-                <Gift className="w-5 h-5 text-[#B69168]" />
-              </div>
-              <h4 className="font-serif-gelasio font-bold text-lg text-[#2C2721]">
-                Free Forever
-              </h4>
-              <p className="text-xs text-[#786F63]">
-                No credit card. No hidden walls. Just pure personal growth.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-[#F9F6F0] border border-[#E6DDCF] text-center space-y-2">
-              <div className="w-10 h-10 rounded-full bg-[#EDE5D8] flex items-center justify-center mx-auto text-[#2C2721]">
-                <Zap className="w-5 h-5 text-[#B69168]" />
-              </div>
-              <h4 className="font-serif-gelasio font-bold text-lg text-[#2C2721]">
-                Zero Friction
-              </h4>
-              <p className="text-xs text-[#786F63]">
-                Sign up in seconds at dayscore.ai.studio. Start your daily score today.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-[#F9F6F0] border border-[#E6DDCF] text-center space-y-2">
-              <div className="w-10 h-10 rounded-full bg-[#EDE5D8] flex items-center justify-center mx-auto text-[#2C2721]">
-                <Sparkles className="w-5 h-5 text-[#B69168]" />
-              </div>
-              <h4 className="font-serif-gelasio font-bold text-lg text-[#2C2721]">
-                AI-Powered
-              </h4>
-              <p className="text-xs text-[#786F63]">
-                Real contextual intelligence. Real actionable outcomes.
-              </p>
-            </div>
+            {communityHighlights.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div key={item.title} className="flex items-start gap-3.5">
+                  <div className="w-9 h-9 rounded-lg bg-[#FAF7F2] border border-[#EDE5D8] flex items-center justify-center shrink-0 text-[#9E7447]">
+                    <Icon className="w-4 h-4" />
+                  </div>
+                  <div className="space-y-1">
+                    <h4 className="font-serif-gelasio font-bold text-base text-[#241F1A]">
+                      {item.title}
+                    </h4>
+                    <p className="text-xs sm:text-sm text-[#544C41] leading-relaxed">
+                      {item.body}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>

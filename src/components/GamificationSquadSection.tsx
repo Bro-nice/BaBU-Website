@@ -1,119 +1,186 @@
 import React from "react";
-import { Flame, Trophy, Users, Share2, HeartHandshake, Sparkles, ArrowRight } from "lucide-react";
+import { Flame, Trophy, Users, Share2, HeartHandshake, ArrowRight } from "lucide-react";
 
 export const GamificationSquadSection: React.FC = () => {
-  return (
-    <section id="squads" className="py-20 sm:py-28 bg-[#F9F6F0]">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
-        {/* Part 1: Gamification (Gamma Slide 5) */}
-        <div className="space-y-12">
-          <div className="text-center max-w-2xl mx-auto space-y-3">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EDE5D8] text-[#5C5446] text-xs font-semibold uppercase tracking-wider">
-              <Sparkles className="w-3.5 h-3.5 text-[#B69168]" />
-              <span>Habit Psychology</span>
-            </div>
-            <h2 className="font-serif-gelasio text-3xl sm:text-5xl font-bold text-[#2C2721] tracking-tight">
-              Stay Hooked: Streaks & Leaderboards
-            </h2>
-            <p className="text-sm sm:text-base text-[#786F63] leading-relaxed">
-              Gamified mechanics built around self-compassion, positive reinforcement, and rewarding healthy habits.
-            </p>
-          </div>
+  const streakWeek = [
+    { day: "Mon", score: 74 },
+    { day: "Tue", score: 81 },
+    { day: "Wed", score: 69 },
+    { day: "Thu", score: 85 },
+    { day: "Fri", score: 78 },
+    { day: "Sat", score: 88 },
+    { day: "Sun", score: 91 },
+  ];
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {/* Streaks */}
-            <div className="bg-[#FFFFFF] rounded-2xl p-7 border border-[#E6DDCF] shadow-xs space-y-4 hover:border-[#B69168] transition-colors">
-              <div className="w-12 h-12 rounded-xl bg-[#FFF7ED] border border-[#FFEDD5] flex items-center justify-center text-amber-600">
-                <Flame className="w-6 h-6 fill-amber-500 text-amber-600" />
+  const squadStandings = [
+    { name: "Maya R.", streak: "19d", avg: 86 },
+    { name: "Aarogya P.", streak: "14d", avg: 83 },
+    { name: "Devon K.", streak: "11d", avg: 79 },
+  ];
+
+  return (
+    <section id="squads" className="relative z-10 py-20 sm:py-28">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+        {/* Section Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[#E4DACA] pb-8">
+          <div className="max-w-2xl space-y-3">
+            <span className="text-xs font-semibold text-[#9E7447] tracking-wide block">
+              Habit Psychology
+            </span>
+            <h2 className="font-serif-gelasio text-3xl sm:text-4xl lg:text-5xl font-bold text-[#241F1A] tracking-tight">
+              Consistency Built on Momentum
+            </h2>
+          </div>
+          <p className="text-sm sm:text-base text-[#544C41] max-w-md leading-relaxed">
+            Supportive mechanics centered on positive reinforcement, honest streaks, and peer accountability without toxic hustle culture.
+          </p>
+        </div>
+
+        {/* 2-Column Showcase: Streaks & Friendly Leaderboards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+          {/* Streaks Card with 7-day Visual */}
+          <div className="bg-[#FFFFFF]/95 rounded-2xl p-7 sm:p-8 border border-[#E4DACA] flex flex-col justify-between space-y-6">
+            <div className="space-y-3">
+              <div className="flex items-center justify-between">
+                <div className="w-10 h-10 rounded-xl bg-[#FFF7ED] border border-[#FFEDD5] flex items-center justify-center text-[#C2410C]">
+                  <Flame className="w-5 h-5" />
+                </div>
+                <span className="font-mono-tabular text-xs font-semibold text-[#9E7447]">
+                  7-Day Streak Example
+                </span>
               </div>
-              <h3 className="font-serif-gelasio font-bold text-xl text-[#2C2721]">
+              <h3 className="font-serif-gelasio font-bold text-2xl text-[#241F1A]">
                 Unbreakable Streaks
               </h3>
-              <p className="text-xs sm:text-sm text-[#786F63] leading-relaxed">
-                Build momentum. Don't break the chain. Show up each evening for 2 minutes to lock in your day and keep your flame alive.
+              <p className="text-sm text-[#544C41] leading-relaxed">
+                Show up each evening for two minutes to close the loop on your day, spot weekly patterns, and keep steady momentum alive.
               </p>
             </div>
 
-            {/* Leaderboards */}
-            <div className="bg-[#FFFFFF] rounded-2xl p-7 border border-[#E6DDCF] shadow-xs space-y-4 hover:border-[#B69168] transition-colors">
-              <div className="w-12 h-12 rounded-xl bg-[#FEFCE8] border border-[#FEF08A] flex items-center justify-center text-yellow-700">
-                <Trophy className="w-6 h-6" />
+            <div className="grid grid-cols-7 gap-2 pt-4 border-t border-[#EDE5D8]">
+              {streakWeek.map((entry) => (
+                <div
+                  key={entry.day}
+                  className="bg-[#FAF7F2] border border-[#EDE5D8] rounded-lg py-2.5 text-center space-y-1"
+                >
+                  <span className="text-[11px] text-[#665D50] block">
+                    {entry.day}
+                  </span>
+                  <span className="font-mono-tabular text-xs font-semibold text-[#241F1A] block">
+                    {entry.score}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Leaderboards Card with Peer Preview */}
+          <div className="bg-[#FFFFFF]/95 rounded-2xl p-7 sm:p-8 border border-[#E4DACA] flex flex-col justify-between space-y-6">
+            <div className="space-y-3">
+              <div className="flex items-center justify-between">
+                <div className="w-10 h-10 rounded-xl bg-[#FEFCE8] border border-[#FEF08A] flex items-center justify-center text-[#A16207]">
+                  <Trophy className="w-5 h-5" />
+                </div>
+                <span className="font-mono-tabular text-xs font-semibold text-[#9E7447]">
+                  Weekly Consistency
+                </span>
               </div>
-              <h3 className="font-serif-gelasio font-bold text-xl text-[#2C2721]">
+              <h3 className="font-serif-gelasio font-bold text-2xl text-[#241F1A]">
                 Friendly Leaderboards
               </h3>
-              <p className="text-xs sm:text-sm text-[#786F63] leading-relaxed">
-                Compete with friends and peers — motivating, never toxic. Scores celebrate consistency, self-care, and daily follow-through, not robotic hustle.
+              <p className="text-sm text-[#544C41] leading-relaxed">
+                Encourage friends and study partners through shared follow-through. Rankings highlight steady reflection and self-care—not burnout hours.
               </p>
+            </div>
+
+            <div className="divide-y divide-[#EDE5D8] pt-2 border-t border-[#EDE5D8]">
+              {squadStandings.map((member, idx) => (
+                <div
+                  key={member.name}
+                  className="py-2.5 flex items-center justify-between text-xs"
+                >
+                  <div className="flex items-center gap-3">
+                    <span className="font-mono-tabular text-[#9E7447] font-semibold w-4">
+                      {idx + 1}.
+                    </span>
+                    <span className="font-medium text-[#241F1A]">
+                      {member.name}
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-4 font-mono-tabular text-[#544C41]">
+                    <span>{member.streak} streak</span>
+                    <span className="font-semibold text-[#241F1A]">
+                      {member.avg} avg
+                    </span>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </div>
 
-        {/* Part 2: Squads (Gamma Slide 6) */}
-        <div className="bg-[#FFFFFF] rounded-3xl border border-[#E6DDCF] p-8 sm:p-12 shadow-sm space-y-10">
-          <div className="max-w-xl space-y-3">
-            <span className="text-xs font-bold text-[#B69168] uppercase tracking-widest font-mono">
-              Social Accountability
-            </span>
-            <h3 className="font-serif-gelasio text-3xl sm:text-4xl font-bold text-[#2C2721]">
-              Grow With Your Squad
-            </h3>
-            <p className="text-sm text-[#786F63] leading-relaxed">
-              Solitary habits often fade. BaBU lets you invite classmates, friends, or study partners into shared growth circles.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
-            <div className="space-y-2 p-5 rounded-2xl bg-[#F9F6F0] border border-[#E6DDCF]">
-              <div className="w-9 h-9 rounded-lg bg-[#2C2721] text-[#F9F6F0] flex items-center justify-center mb-3">
-                <Share2 className="w-4 h-4 text-[#D4A373]" />
-              </div>
-              <h4 className="font-serif-gelasio font-bold text-base text-[#2C2721]">
-                Share Wins Together
-              </h4>
-              <p className="text-xs text-[#786F63] leading-relaxed">
-                Post your breakthrough moments, study achievements, and wellness milestones to inspire your whole community.
+        {/* Squads Highlight Panel */}
+        <div className="bg-[#FFFFFF]/95 rounded-2xl border border-[#E4DACA] p-7 sm:p-10 space-y-8">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div className="max-w-xl space-y-2.5">
+              <span className="text-xs font-semibold text-[#9E7447] tracking-wide block">
+                Social Accountability
+              </span>
+              <h3 className="font-serif-gelasio text-2xl sm:text-3xl font-bold text-[#241F1A]">
+                Grow With Your Squad
+              </h3>
+              <p className="text-sm text-[#544C41] leading-relaxed">
+                Solitary habits fade quietly. Invite classmates, friends, or study partners into shared circles built around encouragement.
               </p>
             </div>
 
-            <div className="space-y-2 p-5 rounded-2xl bg-[#F9F6F0] border border-[#E6DDCF]">
-              <div className="w-9 h-9 rounded-lg bg-[#2C2721] text-[#F9F6F0] flex items-center justify-center mb-3">
-                <HeartHandshake className="w-4 h-4 text-[#D4A373]" />
-              </div>
-              <h4 className="font-serif-gelasio font-bold text-base text-[#2C2721]">
-                Accountability That Feels Good
-              </h4>
-              <p className="text-xs text-[#786F63] leading-relaxed">
-                Real support from real peers — no pressure, just progress. Nudge each other when someone is having an uphill week.
-              </p>
-            </div>
-
-            <div className="space-y-2 p-5 rounded-2xl bg-[#F9F6F0] border border-[#E6DDCF]">
-              <div className="w-9 h-9 rounded-lg bg-[#2C2721] text-[#F9F6F0] flex items-center justify-center mb-3">
-                <Users className="w-4 h-4 text-[#D4A373]" />
-              </div>
-              <h4 className="font-serif-gelasio font-bold text-base text-[#2C2721]">
-                Celebrate Breakthroughs
-              </h4>
-              <p className="text-xs text-[#786F63] leading-relaxed">
-                Every milestone matters. BaBU makes sure no one grows alone, turning consistency into a shared victory.
-              </p>
-            </div>
-          </div>
-
-          <div className="pt-4 border-t border-[#F4EEE5] flex flex-col sm:flex-row items-center justify-between gap-4">
-            <span className="text-xs text-[#786F63]">
-              Squad invites and real-time community boards are hosted at <strong>dayscore.ai.studio</strong>.
-            </span>
             <a
               href="https://dayscore.ai.studio"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-5 py-2.5 rounded-full text-xs font-bold bg-[#2C2721] text-[#F9F6F0] hover:bg-[#B69168] transition-colors flex items-center gap-2"
+              className="min-h-[42px] px-5 py-2.5 rounded-xl text-xs font-semibold bg-[#241F1A] text-[#FAF7F2] hover:bg-[#9E7447] transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap self-start lg:self-auto"
             >
               <span>Join a Squad at dayscore.ai.studio</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </a>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-6 border-t border-[#EDE5D8]">
+            <div className="space-y-2">
+              <div className="flex items-center gap-2 text-[#241F1A]">
+                <Share2 className="w-4 h-4 text-[#9E7447]" />
+                <h4 className="font-serif-gelasio font-bold text-base">
+                  Share Wins Together
+                </h4>
+              </div>
+              <p className="text-xs sm:text-sm text-[#544C41] leading-relaxed">
+                Post breakthrough moments, study milestones, and healthy habits to keep your circle inspired.
+              </p>
+            </div>
+
+            <div className="space-y-2">
+              <div className="flex items-center gap-2 text-[#241F1A]">
+                <HeartHandshake className="w-4 h-4 text-[#9E7447]" />
+                <h4 className="font-serif-gelasio font-bold text-base">
+                  Accountability That Feels Good
+                </h4>
+              </div>
+              <p className="text-xs sm:text-sm text-[#544C41] leading-relaxed">
+                Real support from real peers—gentle nudges when someone hits an uphill week, with zero pressure.
+              </p>
+            </div>
+
+            <div className="space-y-2">
+              <div className="flex items-center gap-2 text-[#241F1A]">
+                <Users className="w-4 h-4 text-[#9E7447]" />
+                <h4 className="font-serif-gelasio font-bold text-base">
+                  Celebrate Milestones
+                </h4>
+              </div>
+              <p className="text-xs sm:text-sm text-[#544C41] leading-relaxed">
+                Every honest reflection counts. Turn daily consistency into a quiet, shared achievement.
+              </p>
+            </div>
           </div>
         </div>
       </div>

@@ -26,7 +26,8 @@ export default function App() {
   const [date, setDate] = useState(() => new Date().toISOString().split("T")[0]);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [currentEvaluation, setCurrentEvaluation] = useState<EvaluationResponse | null>(null);
+  const [currentEvaluation, setCurrentEvaluation] =
+    useState<EvaluationResponse | null>(null);
   const [history, setHistory] = useState<DayRecord[]>([]);
   const [isHistoryOpen, setIsHistoryOpen] = useState(false);
   const [isPhilosophyOpen, setIsPhilosophyOpen] = useState(false);
@@ -37,7 +38,9 @@ export default function App() {
 
   const handleEvaluate = async () => {
     if (!journal.trim() || journal.trim().length < 5) {
-      setError("Please describe your day with a bit more detail (at least a few words).");
+      setError(
+        "Please describe your day with a bit more detail (at least a few words)."
+      );
       return;
     }
 
@@ -59,17 +62,23 @@ export default function App() {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.error || "Failed to evaluate your day. Please try again.");
+        throw new Error(
+          data.error || "Failed to evaluate your day. Please try again."
+        );
       }
 
       setCurrentEvaluation(data);
 
-      // Save to local history
       const savedRecord = saveEvaluationRecord(data, journal.trim(), date);
-      setHistory((prev) => [savedRecord, ...prev.filter((p) => p.id !== savedRecord.id)]);
+      setHistory((prev) => [
+        savedRecord,
+        ...prev.filter((p) => p.id !== savedRecord.id),
+      ]);
     } catch (err: any) {
       console.error("Evaluation error:", err);
-      let errorMsg = err.message || "An unexpected error occurred while communicating with DayScore AI.";
+      let errorMsg =
+        err.message ||
+        "An unexpected error occurred while communicating with DayScore AI.";
       try {
         const parsed = JSON.parse(errorMsg);
         if (parsed?.error?.message) {
@@ -100,7 +109,6 @@ export default function App() {
     setError(null);
     setIsHistoryOpen(false);
 
-    // Scroll smoothly to the sandbox area
     setTimeout(() => {
       const demoElem = document.getElementById("demo");
       if (demoElem) {
@@ -115,23 +123,22 @@ export default function App() {
   };
 
   const handleClearAllHistory = () => {
-    if (confirm("Are you sure you want to clear your local evaluation history?")) {
-      clearAllHistory();
-      setHistory([]);
-    }
+    clearAllHistory();
+    setHistory([]);
   };
 
   const handleResetEvaluation = () => {
     setCurrentEvaluation(null);
     setJournal("");
+    setError(null);
   };
 
   return (
-    <div className="min-h-screen bg-[#F9F6F0] text-[#484237] font-sans selection:bg-[#B69168] selection:text-white flex flex-col relative overflow-x-hidden">
+    <div className="min-h-screen bg-[#FAF7F2] text-[#3A332A] font-sans selection:bg-[#9E7447] selection:text-white flex flex-col relative overflow-x-hidden">
       {/* Interactive live ambient canvas background */}
       <InteractiveBackground />
 
-      {/* Top Navbar with live alert banner */}
+      {/* Top Navigation */}
       <Navbar
         onOpenPhilosophy={() => setIsPhilosophyOpen(true)}
         onOpenHistory={() => setIsHistoryOpen(true)}
@@ -139,54 +146,38 @@ export default function App() {
       />
 
       {/* Main Landing Page Content */}
-      <main className="flex-1">
-        {/* Slide 1: Hero */}
+      <main className="flex-1 relative z-10">
         <HeroSection />
-
-        {/* Slide 2: The Problem: Lost Potential */}
         <ProblemSection />
-
-        {/* Slide 3: Your AI Coach Understands You */}
         <HowItWorksSection />
-
-        {/* Slide 4: Your Personal Growth Metric: DayScore */}
         <MetricSection />
-
-        {/* Slide 5 & 6: Streaks, Gems, Leaderboards & Squads */}
         <GamificationSquadSection />
-
-        {/* Slide 7: Your Data. Your Rules. */}
         <DataPrivacySection />
-
-        {/* Slide 8 & 9: Adaptive Mentorship & Student Community */}
         <EvolvesAndCommunitySection />
-
-        {/* Interactive Live Sandbox for on-site preview */}
         <InteractiveSandboxSection
           journal={journal}
-          setJournal={setJournal}
+          setJournal={(val) => {
+            setJournal(val);
+            if (error) setError(null);
+          }}
           date={date}
           setDate={setDate}
           onEvaluate={handleEvaluate}
           isLoading={isLoading}
+          error={error}
           evaluation={currentEvaluation}
           onReset={handleResetEvaluation}
         />
-
-        {/* Slide 10: Final CTA */}
         <FinalCtaSection />
       </main>
 
-      {/* Footer */}
       <LandingFooter onOpenPhilosophy={() => setIsPhilosophyOpen(true)} />
 
-      {/* Philosophy Modal */}
       <PhilosophyModal
         isOpen={isPhilosophyOpen}
         onClose={() => setIsPhilosophyOpen(false)}
       />
 
-      {/* History Drawer */}
       <HistoryDrawer
         isOpen={isHistoryOpen}
         onClose={() => setIsHistoryOpen(false)}

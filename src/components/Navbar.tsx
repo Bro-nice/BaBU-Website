@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { ExternalLink, Menu, X, HelpCircle, History, Sparkles, ArrowRight, User } from "lucide-react";
+import { ExternalLink, Menu, X, HelpCircle, History, ArrowRight } from "lucide-react";
 
 interface NavbarProps {
   onOpenPhilosophy: () => void;
@@ -14,7 +14,6 @@ export const Navbar: React.FC<NavbarProps> = ({
 }) => {
   const [menuOpen, setMenuOpen] = useState(false);
 
-  // Close menu on ESC key
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setMenuOpen(false);
@@ -23,7 +22,6 @@ export const Navbar: React.FC<NavbarProps> = ({
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
-  // Prevent background scrolling when menu drawer is open on small screens
   useEffect(() => {
     if (menuOpen) {
       document.body.style.overflow = "hidden";
@@ -45,31 +43,29 @@ export const Navbar: React.FC<NavbarProps> = ({
   ];
 
   return (
-    <div className="sticky top-0 z-50">
-      {/* Clean, minimalist Navigation Bar across ALL screen sizes */}
-      <nav className="bg-[#F9F6F0]/95 backdrop-blur-md border-b border-[#E6DDCF]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between">
-          {/* Left: Brand Identity */}
-          <div className="flex items-center">
-            <a href="#" className="flex items-center group">
-              <span className="font-serif-gelasio font-bold text-xl sm:text-2xl tracking-tight text-[#2C2721] hover:text-[#B69168] transition-colors">
-                BaBU <span className="text-[#B69168] font-sans font-normal text-base sm:text-lg">• DayScore</span>
-              </span>
-            </a>
-          </div>
+    <div className="sticky top-0 z-40">
+      <nav className="bg-[#FAF7F2]/85 backdrop-blur-md border-b border-[#E4DACA]">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6">
+          {/* Brand Wordmark */}
+          <a
+            href="#"
+            className="font-serif-gelasio font-bold text-xl tracking-tight text-[#241F1A] hover:text-[#9E7447] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E7447] rounded-md px-1 -ml-1"
+          >
+            BaBU <span className="text-[#9E7447] font-sans font-normal text-base">· DayScore</span>
+          </a>
 
-          {/* Right: Only the 'Three Lines' Menu Toggle for Desktop, Tablet & Mobile */}
-          <div className="flex items-center gap-3">
+          {/* Right Controls: Quick Logs (if available) + Unified Menu Toggle */}
+          <div className="flex items-center gap-3 shrink-0">
             {historyCount > 0 && (
               <button
                 type="button"
                 id="btn-quick-nav-history"
                 onClick={onOpenHistory}
-                className="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-medium text-[#5C5446] hover:text-[#2C2721] bg-[#EDE5D8]/70 hover:bg-[#EDE5D8] border border-[#D3C5B6] transition-colors cursor-pointer"
-                title="View local logs"
+                className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium text-[#544C41] hover:text-[#241F1A] bg-[#F2ECE1]/80 hover:bg-[#EAE1D2] border border-[#E4DACA] transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E7447]"
+                title="View saved reflection logs"
               >
-                <History className="w-3.5 h-3.5 text-[#B69168]" />
-                <span>Logs ({historyCount})</span>
+                <History className="w-3.5 h-3.5 text-[#9E7447]" />
+                <span className="tabular-nums">Logs ({historyCount})</span>
               </button>
             )}
 
@@ -77,82 +73,82 @@ export const Navbar: React.FC<NavbarProps> = ({
               type="button"
               id="btn-nav-menu-toggle"
               onClick={() => setMenuOpen(!menuOpen)}
-              className="flex items-center gap-2 px-3.5 py-2 rounded-xl text-[#2C2721] hover:text-white bg-[#EDE5D8] hover:bg-[#2C2721] transition-all cursor-pointer border border-[#D3C5B6] shadow-xs group"
-              aria-label="Toggle Menu"
+              className="inline-flex items-center justify-center gap-2 min-h-[40px] px-3.5 py-2 rounded-lg text-[#241F1A] hover:text-[#FAF7F2] bg-[#F2ECE1] hover:bg-[#241F1A] transition-colors duration-200 cursor-pointer border border-[#DFD4C1] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E7447] group"
+              aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={menuOpen}
             >
-              <span className="text-xs font-bold uppercase tracking-wider hidden sm:inline">
+              <span className="text-xs font-semibold tracking-wide hidden sm:inline">
                 {menuOpen ? "Close" : "Menu"}
               </span>
               {menuOpen ? (
-                <X className="w-5 h-5 text-[#2C2721] group-hover:text-white transition-colors" />
+                <X className="w-5 h-5" />
               ) : (
-                <Menu className="w-5 h-5 text-[#2C2721] group-hover:text-white transition-colors" />
+                <Menu className="w-5 h-5" />
               )}
             </button>
           </div>
         </div>
       </nav>
 
-      {/* Full-screen / Slide-over Menu Drawer (Desktop & Mobile) */}
+      {/* Slide-over Navigation Drawer (Unified across Desktop, Tablet & Mobile) */}
       {menuOpen && (
-        <div className="fixed inset-0 top-18 z-40 bg-[#2C2721]/50 backdrop-blur-sm flex justify-end animate-in fade-in duration-200">
-          <div
-            className="w-full max-w-md bg-[#F9F6F0] h-[calc(100vh-4.5rem)] shadow-2xl border-l border-[#E6DDCF] flex flex-col justify-between overflow-y-auto"
+        <div
+          className="fixed inset-0 top-16 z-40 bg-[#241F1A]/40 backdrop-blur-xs flex justify-end transition-opacity"
+          onClick={() => setMenuOpen(false)}
+        >
+          <aside
+            className="w-full max-w-md bg-[#FAF7F2] h-[calc(100vh-4rem)] shadow-2xl border-l border-[#E4DACA] flex flex-col justify-between overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
+            aria-label="Site navigation"
           >
-            {/* Drawer Content */}
             <div className="p-6 sm:p-8 space-y-8">
-              {/* Creator Card */}
-              <div className="bg-[#EDE5D8] rounded-2xl p-4 border border-[#D3C5B6] flex items-center justify-between gap-3 shadow-2xs">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-[#2C2721] text-[#F9F6F0] flex items-center justify-center font-bold text-sm shrink-0">
-                    <User className="w-5 h-5 text-[#D4A373]" />
-                  </div>
-                  <div>
-                    <span className="text-[10px] uppercase font-bold tracking-wider text-[#786F63] block">
-                      Creator & Developer
-                    </span>
-                    <h4 className="font-serif-gelasio font-bold text-sm text-[#2C2721]">
-                      Aarogya Parajuli
-                    </h4>
-                  </div>
+              {/* Creator Attribution Block (Unboxed Editorial Style) */}
+              <div className="pb-6 border-b border-[#E4DACA] flex items-center justify-between gap-4">
+                <div>
+                  <span className="text-xs text-[#665D50] block">
+                    Creator & Developer
+                  </span>
+                  <p className="font-serif-gelasio font-bold text-lg text-[#241F1A] mt-0.5">
+                    Aarogya Parajuli
+                  </p>
                 </div>
-                <span className="px-2.5 py-1 rounded-full bg-[#2C2721] text-[#F9F6F0] text-[10px] font-semibold tracking-wide">
-                  Author
+                <span className="text-xs font-medium text-[#9E7447] whitespace-nowrap">
+                  DayScore Author
                 </span>
               </div>
 
               {/* Navigation Links */}
-              <div className="space-y-3">
-                <span className="text-[11px] font-bold text-[#786F63] uppercase tracking-wider block">
-                  Navigation
+              <div className="space-y-2">
+                <span className="text-xs font-semibold text-[#665D50] tracking-wide block mb-3">
+                  Sections
                 </span>
-                <nav className="flex flex-col space-y-1">
+                <nav className="flex flex-col divide-y divide-[#EDE5D8]">
                   {navLinks.map((link) => (
                     <a
                       key={link.href}
                       href={link.href}
                       onClick={() => setMenuOpen(false)}
-                      className={`flex items-center justify-between px-4 py-3 rounded-xl transition-all font-medium text-sm group ${
+                      className={`flex items-center justify-between py-3.5 px-3 rounded-lg transition-colors group ${
                         link.highlight
-                          ? "bg-[#2C2721] text-[#F9F6F0] hover:bg-[#B69168]"
-                          : "text-[#484237] hover:bg-[#EDE5D8] hover:text-[#2C2721]"
+                          ? "mt-2 bg-[#241F1A] text-[#FAF7F2] hover:bg-[#9E7447] px-4"
+                          : "text-[#3A332A] hover:bg-[#F2ECE1] hover:text-[#241F1A]"
                       }`}
                     >
-                      <div className="flex items-center gap-3">
+                      <div className="flex items-center gap-3.5">
                         <span
-                          className={`font-mono text-xs ${
-                            link.highlight ? "text-[#D4A373]" : "text-[#B69168]"
+                          className={`font-mono-tabular text-xs ${
+                            link.highlight ? "text-[#DFCFAF]" : "text-[#9E7447]"
                           }`}
                         >
-                          {link.number}
+                          {link.number}.
                         </span>
-                        <span className="font-serif-gelasio text-base">{link.label}</span>
+                        <span className="font-serif-gelasio text-base font-medium">
+                          {link.label}
+                        </span>
                       </div>
                       <ArrowRight
-                        className={`w-4 h-4 transition-transform group-hover:translate-x-1 ${
-                          link.highlight ? "text-white" : "text-[#786F63]"
+                        className={`w-4 h-4 transition-transform duration-200 group-hover:translate-x-1 ${
+                          link.highlight ? "text-[#FAF7F2]" : "text-[#665D50]"
                         }`}
                       />
                     </a>
@@ -160,21 +156,21 @@ export const Navbar: React.FC<NavbarProps> = ({
                 </nav>
               </div>
 
-              {/* Secondary Actions: Philosophy & History */}
-              <div className="pt-4 border-t border-[#E6DDCF] space-y-2">
-                <span className="text-[11px] font-bold text-[#786F63] uppercase tracking-wider block">
-                  Quick Actions
+              {/* Secondary Tools */}
+              <div className="pt-4 border-t border-[#E4DACA] space-y-3">
+                <span className="text-xs font-semibold text-[#665D50] block">
+                  Resources
                 </span>
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-2 gap-3">
                   <button
                     type="button"
                     onClick={() => {
                       onOpenPhilosophy();
                       setMenuOpen(false);
                     }}
-                    className="px-3 py-2.5 rounded-xl bg-[#FFFFFF] border border-[#E6DDCF] hover:border-[#B69168] hover:bg-[#EDE5D8] transition-all text-xs text-[#2C2721] font-semibold flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
+                    className="min-h-[42px] px-4 py-2.5 rounded-xl bg-[#FFFFFF] border border-[#E4DACA] hover:border-[#9E7447] hover:bg-[#F2ECE1] transition-colors text-xs text-[#241F1A] font-semibold flex items-center justify-center gap-2 cursor-pointer"
                   >
-                    <HelpCircle className="w-3.5 h-3.5 text-[#B69168]" />
+                    <HelpCircle className="w-4 h-4 text-[#9E7447]" />
                     <span>Philosophy</span>
                   </button>
 
@@ -184,33 +180,32 @@ export const Navbar: React.FC<NavbarProps> = ({
                       onOpenHistory();
                       setMenuOpen(false);
                     }}
-                    className="px-3 py-2.5 rounded-xl bg-[#FFFFFF] border border-[#E6DDCF] hover:border-[#B69168] hover:bg-[#EDE5D8] transition-all text-xs text-[#2C2721] font-semibold flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
+                    className="min-h-[42px] px-4 py-2.5 rounded-xl bg-[#FFFFFF] border border-[#E4DACA] hover:border-[#9E7447] hover:bg-[#F2ECE1] transition-colors text-xs text-[#241F1A] font-semibold flex items-center justify-center gap-2 cursor-pointer"
                   >
-                    <History className="w-3.5 h-3.5 text-[#B69168]" />
-                    <span>Logs ({historyCount})</span>
+                    <History className="w-4 h-4 text-[#9E7447]" />
+                    <span className="tabular-nums">Logs ({historyCount})</span>
                   </button>
                 </div>
               </div>
             </div>
 
-            {/* Bottom Official Link */}
-            <div className="p-6 bg-[#EDE5D8] border-t border-[#D3C5B6] space-y-3">
+            {/* Bottom Official App Link */}
+            <div className="p-6 bg-[#F2ECE1] border-t border-[#E4DACA] space-y-3">
               <a
                 href="https://dayscore.ai.studio"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-3 px-4 rounded-full font-bold text-xs uppercase tracking-wider bg-[#2C2721] text-[#F9F6F0] hover:bg-[#B69168] transition-all flex items-center justify-center gap-2 shadow-sm"
+                className="w-full min-h-[44px] py-3 px-6 rounded-xl font-semibold text-xs tracking-wide bg-[#241F1A] text-[#FAF7F2] hover:bg-[#9E7447] transition-colors flex items-center justify-center gap-2"
               >
-                <span>Launch dayscore.ai.studio</span>
-                <ExternalLink className="w-3.5 h-3.5 text-[#D4A373]" />
+                <span>Open dayscore.ai.studio</span>
+                <ExternalLink className="w-3.5 h-3.5 text-[#DFCFAF]" />
               </a>
 
-              <p className="text-[11px] text-[#786F63] text-center">
-                Crafted with intention by{" "}
-                <strong className="text-[#2C2721]">Aarogya Parajuli</strong>
+              <p className="text-xs text-[#665D50] text-center">
+                Crafted by <strong className="text-[#241F1A] font-semibold">Aarogya Parajuli</strong>
               </p>
             </div>
-          </div>
+          </aside>
         </div>
       )}
     </div>

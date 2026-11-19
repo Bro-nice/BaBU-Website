@@ -6,6 +6,7 @@ export interface ScoreTierInfo {
   badgeText: string;
   badgeBorder: string;
   ringColor: string;
+  trackColor: string;
   gradientBg: string;
   description: string;
 }
@@ -14,55 +15,65 @@ export function getScoreTier(score: number): ScoreTierInfo {
   if (score >= 90) {
     return {
       tierName: "Exceptional Day",
-      badgeBg: "bg-emerald-500/10 text-emerald-400",
-      badgeText: "text-emerald-400",
-      badgeBorder: "border-emerald-500/30",
-      ringColor: "#10b981",
-      gradientBg: "from-emerald-500/10 via-emerald-500/5 to-transparent",
-      description: "Demonstrated excellent consistency, meaningful progress, discipline, and intentional time usage.",
+      badgeBg: "bg-[#ECFDF5] text-[#065F46]",
+      badgeText: "text-[#065F46]",
+      badgeBorder: "border-[#A7F3D0]",
+      ringColor: "#15803D",
+      trackColor: "#E4DACA",
+      gradientBg: "from-[#F2FBF7] to-[#FFFFFF]",
+      description:
+        "Demonstrated strong consistency, meaningful progress, discipline, and intentional use of time.",
     };
   }
   if (score >= 75) {
     return {
       tierName: "Strong Day",
-      badgeBg: "bg-teal-500/10 text-teal-400",
-      badgeText: "text-teal-400",
-      badgeBorder: "border-teal-500/30",
-      ringColor: "#14b8a6",
-      gradientBg: "from-teal-500/10 via-teal-500/5 to-transparent",
-      description: "Substantial progress and generally good habits, with clear foundations for tomorrow.",
+      badgeBg: "bg-[#F4EFE6] text-[#7A562E]",
+      badgeText: "text-[#7A562E]",
+      badgeBorder: "border-[#DFCFAF]",
+      ringColor: "#9E7447",
+      trackColor: "#E4DACA",
+      gradientBg: "from-[#FAF6EF] to-[#FFFFFF]",
+      description:
+        "Substantial progress and solid habits, with clear foundations to carry into tomorrow.",
     };
   }
   if (score >= 60) {
     return {
       tierName: "Decent Day",
-      badgeBg: "bg-amber-500/10 text-amber-400",
-      badgeText: "text-amber-400",
-      badgeBorder: "border-amber-500/30",
-      ringColor: "#f59e0b",
-      gradientBg: "from-amber-500/10 via-amber-500/5 to-transparent",
-      description: "Accomplished meaningful things with noticeable inconsistency or distraction to adjust.",
+      badgeBg: "bg-[#FEF7E8] text-[#92400E]",
+      badgeText: "text-[#92400E]",
+      badgeBorder: "border-[#FDE68A]",
+      ringColor: "#B45309",
+      trackColor: "#E4DACA",
+      gradientBg: "from-[#FFFDF7] to-[#FFFFFF]",
+      description:
+        "Accomplished meaningful things with noticeable inconsistency or distraction to adjust.",
     };
   }
   if (score >= 40) {
     return {
       tierName: "Weak Day",
-      badgeBg: "bg-orange-500/10 text-orange-400",
-      badgeText: "text-orange-400",
-      badgeBorder: "border-orange-500/30",
-      ringColor: "#f97316",
-      gradientBg: "from-orange-500/10 via-orange-500/5 to-transparent",
-      description: "Limited progress or significant distraction, but realistic opportunities for a turnaround tomorrow.",
+      badgeBg: "bg-[#FFF4ED] text-[#9A3412]",
+      badgeText: "text-[#9A3412]",
+      badgeBorder: "border-[#FED7AA]",
+      ringColor: "#C2410C",
+      trackColor: "#E4DACA",
+      gradientBg: "from-[#FFF9F5] to-[#FFFFFF]",
+      description:
+        "Limited progress or significant distraction, with realistic opportunities for a reset tomorrow.",
     };
   }
   return {
     tierName: "Difficult Day",
-    badgeBg: "bg-rose-500/10 text-rose-400",
-    badgeText: "text-rose-400",
-    badgeBorder: "border-rose-500/30",
-    ringColor: "#f43f5e",
-    gradientBg: "from-rose-500/10 via-rose-500/5 to-transparent",
-    description: "Challenging conditions or heavy avoidance. A single day's snapshot that you can build up from.",
+    badgeBg: "bg-[#FFF1F2] text-[#9F1239]",
+    badgeText: "text-[#9F1239]",
+    badgeBorder: "border-[#FECDD3]",
+    ringColor: "#BE123C",
+    trackColor: "#E4DACA",
+    gradientBg: "from-[#FFF8F9] to-[#FFFFFF]",
+    description:
+      "Challenging conditions or heavy avoidance. A single day's snapshot that you can build up from.",
   };
 }
 
@@ -93,7 +104,7 @@ export function saveEvaluationRecord(
 
   try {
     const existing = getSavedHistory();
-    const updated = [record, ...existing].slice(0, 50); // keep last 50
+    const updated = [record, ...existing].slice(0, 50);
     localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
   } catch (err) {
     console.error("Failed to save to local storage", err);
@@ -122,7 +133,7 @@ export function clearAllHistory(): void {
 }
 
 export function formatReportText(record: EvaluationResponse, date: string): string {
-  return `📊 DayScore AI Reflection Report
+  return `DayScore AI Reflection Report
 Date: ${date}
 Score: ${record.score}/100 ${record.emoji} (${getScoreTier(record.score).tierName})
 Title: ${record.title}
@@ -130,16 +141,16 @@ Title: ${record.title}
 Summary:
 ${record.summary}
 
-🌟 Genuine Strength:
+Genuine Strength:
 ${record.strength}
 
-🎯 Actionable Improvements:
+Actionable Improvements:
 ${record.improvements.map((imp, idx) => `${idx + 1}. ${imp}`).join("\n")}
 
-⚡ Tomorrow's Challenge:
+Tomorrow's Challenge:
 ${record.tomorrow_challenge}
 
-💡 Encouragement:
+Encouragement:
 ${record.encouragement}
 
 "This is where you are today. You can improve from here."`;

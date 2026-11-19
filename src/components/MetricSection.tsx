@@ -1,8 +1,8 @@
 import React, { useState } from "react";
-import { Sparkles, Brain, Search, Heart, CheckCircle2, Sliders } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 
 export const MetricSection: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<"tiers" | "dimensions">("dimensions");
+  const [activeTab, setActiveTab] = useState<"dimensions" | "tiers">("dimensions");
 
   const dimensions = [
     { title: "Productivity", desc: "Meaningful progress toward important responsibilities and goals." },
@@ -16,100 +16,133 @@ export const MetricSection: React.FC = () => {
   ];
 
   const tiers = [
-    { range: "90–100", label: "Exceptional Day", color: "bg-[#2C2721] text-[#F9F6F0]", desc: "Superb consistency, high discipline, deep intentionality, and recovery." },
-    { range: "75–89", label: "Strong Day", color: "bg-[#B69168] text-[#FFFFFF]", desc: "Substantial progress and healthy momentum, with slight room for polish." },
-    { range: "60–74", label: "Decent Day", color: "bg-[#EDE5D8] text-[#2C2721]", desc: "Accomplished key tasks, but faced noticeable distraction or postponement." },
-    { range: "40–59", label: "Weak Day", color: "bg-[#F4EEE5] text-[#5C5446]", desc: "Limited intentional progress or significant avoidance; clear recovery paths." },
-    { range: "0–39", label: "Very Difficult Day", color: "bg-[#F9F6F0] text-[#786F63]", desc: "Severe inconsistency or overwhelming distraction. Zero judgment—fresh start tomorrow." },
+    {
+      range: "90–100",
+      label: "Exceptional Day",
+      barWidth: "96%",
+      accent: "bg-[#241F1A]",
+      desc: "Superb consistency, high discipline, deep intentionality, and proper recovery.",
+    },
+    {
+      range: "75–89",
+      label: "Strong Day",
+      barWidth: "82%",
+      accent: "bg-[#9E7447]",
+      desc: "Substantial progress and healthy momentum, with modest room for polish.",
+    },
+    {
+      range: "60–74",
+      label: "Decent Day",
+      barWidth: "67%",
+      accent: "bg-[#B69168]",
+      desc: "Accomplished key tasks, though paired with noticeable distraction or delay.",
+    },
+    {
+      range: "40–59",
+      label: "Weak Day",
+      barWidth: "48%",
+      accent: "bg-[#C7B299]",
+      desc: "Limited intentional progress or significant avoidance; clear recovery paths ahead.",
+    },
+    {
+      range: "0–39",
+      label: "Very Difficult Day",
+      barWidth: "24%",
+      accent: "bg-[#DFD4C1]",
+      desc: "Severe inconsistency or overwhelming obstacles. Zero judgment—fresh start tomorrow.",
+    },
+  ];
+
+  const principles = [
+    {
+      title: "Reads between the lines",
+      body: "Goes deeper than keyword counting—distinguishing studying through exhaustion from casual procrastination.",
+    },
+    {
+      title: "Spots subtle blind spots",
+      body: "Reveals hidden drains over time, from late-afternoon energy slumps to morning phone placement.",
+    },
+    {
+      title: "Rewards effort, not perfection",
+      body: "Rest is honored, resilience under adversity is respected, and punitive grading is never used.",
+    },
   ];
 
   return (
-    <section id="metric" className="py-20 sm:py-28 bg-[#F4EEE5] border-y border-[#E6DDCF]">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+    <section
+      id="metric"
+      className="relative z-10 py-20 sm:py-28 bg-[#F2ECE1]/80 backdrop-blur-[2px] border-y border-[#E4DACA]"
+    >
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto space-y-3">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E6DDCF] text-[#5C5446] text-xs font-semibold uppercase tracking-wider">
-            <Sparkles className="w-3.5 h-3.5 text-[#B69168]" />
-            <span>Holistic Intelligence</span>
-          </div>
-          <h2 className="font-serif-gelasio text-3xl sm:text-5xl font-bold text-[#2C2721] tracking-tight">
+        <div className="max-w-2xl space-y-3">
+          <span className="text-xs font-semibold text-[#9E7447] tracking-wide block">
+            Holistic Intelligence
+          </span>
+          <h2 className="font-serif-gelasio text-3xl sm:text-4xl lg:text-5xl font-bold text-[#241F1A] tracking-tight">
             Your Personal Growth Metric
           </h2>
-          <p className="text-sm sm:text-base text-[#786F63] leading-relaxed">
-            Unlike cold task checklists, DayScore analyzes the deep narrative of your day to measure what actually counts.
+          <p className="text-sm sm:text-base text-[#544C41] leading-relaxed">
+            Unlike rigid task checklists, DayScore synthesizes the complete narrative of your day to measure what genuinely matters.
           </p>
         </div>
 
-        {/* 3 Value Pillars from Gamma Slide 4 */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="bg-[#FFFFFF] rounded-2xl p-7 border border-[#E6DDCF] shadow-xs space-y-4">
-            <div className="w-12 h-12 rounded-xl bg-[#F9F6F0] border border-[#E6DDCF] flex items-center justify-center text-[#B69168]">
-              <Brain className="w-6 h-6" />
+        {/* 3 Top-Rule Editorial Principles (Distinct from Card Grids) */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
+          {principles.map((p, i) => (
+            <div
+              key={p.title}
+              className={`pt-5 border-t-2 ${
+                i === 0 ? "border-[#241F1A]" : "border-[#C7B299]"
+              } space-y-2.5`}
+            >
+              <h3 className="font-serif-gelasio font-bold text-xl text-[#241F1A]">
+                {p.title}
+              </h3>
+              <p className="text-sm text-[#544C41] leading-relaxed">{p.body}</p>
             </div>
-            <h3 className="font-serif-gelasio font-bold text-xl text-[#2C2721]">
-              DayScore AI reads between the lines
-            </h3>
-            <p className="text-xs sm:text-sm text-[#786F63] leading-relaxed">
-              Deeper than keywords — it understands context, emotional friction, and mental endurance. Studying through grief is scored differently than casual procrastinating.
-            </p>
-          </div>
-
-          <div className="bg-[#FFFFFF] rounded-2xl p-7 border border-[#E6DDCF] shadow-xs space-y-4">
-            <div className="w-12 h-12 rounded-xl bg-[#F9F6F0] border border-[#E6DDCF] flex items-center justify-center text-[#B69168]">
-              <Search className="w-6 h-6" />
-            </div>
-            <h3 className="font-serif-gelasio font-bold text-xl text-[#2C2721]">
-              Spots patterns you'd miss
-            </h3>
-            <p className="text-xs sm:text-sm text-[#786F63] leading-relaxed">
-              Surface hidden habits, trends, and blind spots over time. Discover whether late afternoon slump or phone placement is what triggers energy drains.
-            </p>
-          </div>
-
-          <div className="bg-[#FFFFFF] rounded-2xl p-7 border border-[#E6DDCF] shadow-xs space-y-4">
-            <div className="w-12 h-12 rounded-xl bg-[#F9F6F0] border border-[#E6DDCF] flex items-center justify-center text-[#B69168]">
-              <Heart className="w-6 h-6" />
-            </div>
-            <h3 className="font-serif-gelasio font-bold text-xl text-[#2C2721]">
-              Rewards effort, not perfection
-            </h3>
-            <p className="text-xs sm:text-sm text-[#786F63] leading-relaxed">
-              Growth is the goal. BaBU celebrates the journey. Rest is honored, genuine effort is recognized, and there is never any shame or punitive scoring.
-            </p>
-          </div>
+          ))}
         </div>
 
-        {/* Interactive Evaluation Breakdown Box */}
-        <div className="bg-[#FFFFFF] rounded-3xl border border-[#E6DDCF] p-6 sm:p-10 shadow-sm space-y-8">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#F4EEE5] pb-6">
-            <div>
-              <h3 className="font-serif-gelasio font-bold text-2xl text-[#2C2721]">
-                Behind The Score Engine
+        {/* Interactive Score Engine Breakdown */}
+        <div className="bg-[#FFFFFF]/95 rounded-2xl border border-[#E4DACA] p-6 sm:p-10 shadow-xs space-y-8">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#EDE5D8] pb-6">
+            <div className="space-y-1">
+              <h3 className="font-serif-gelasio font-bold text-2xl text-[#241F1A]">
+                Behind the Score Engine
               </h3>
-              <p className="text-xs sm:text-sm text-[#786F63]">
-                Evaluated as one unified day, synthesized into 0–100.
+              <p className="text-xs sm:text-sm text-[#544C41]">
+                Evaluated as one unified 24-hour cycle, calibrated from 0 to 100.
               </p>
             </div>
 
-            <div className="inline-flex p-1 bg-[#F4EEE5] rounded-full border border-[#E6DDCF] self-start sm:self-auto">
+            <div
+              className="inline-flex p-1 bg-[#F2ECE1] rounded-xl border border-[#E4DACA] self-start sm:self-auto"
+              role="tablist"
+              aria-label="Score engine breakdown"
+            >
               <button
                 type="button"
+                role="tab"
+                aria-selected={activeTab === "dimensions"}
                 onClick={() => setActiveTab("dimensions")}
-                className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                className={`px-4 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                   activeTab === "dimensions"
-                    ? "bg-[#2C2721] text-[#F9F6F0] shadow-xs"
-                    : "text-[#786F63] hover:text-[#2C2721]"
+                    ? "bg-[#241F1A] text-[#FAF7F2] shadow-2xs"
+                    : "text-[#544C41] hover:text-[#241F1A]"
                 }`}
               >
                 8 Dimensions
               </button>
               <button
                 type="button"
+                role="tab"
+                aria-selected={activeTab === "tiers"}
                 onClick={() => setActiveTab("tiers")}
-                className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                className={`px-4 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                   activeTab === "tiers"
-                    ? "bg-[#2C2721] text-[#F9F6F0] shadow-xs"
-                    : "text-[#786F63] hover:text-[#2C2721]"
+                    ? "bg-[#241F1A] text-[#FAF7F2] shadow-2xs"
+                    : "text-[#544C41] hover:text-[#241F1A]"
                 }`}
               >
                 Scoring Tiers
@@ -119,31 +152,45 @@ export const MetricSection: React.FC = () => {
 
           {activeTab === "dimensions" ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {dimensions.map((dim, idx) => (
-                <div key={idx} className="p-4 rounded-xl bg-[#F9F6F0] border border-[#E6DDCF] space-y-1.5">
+              {dimensions.map((dim) => (
+                <div
+                  key={dim.title}
+                  className="p-4 rounded-xl bg-[#FAF7F2] border border-[#EDE5D8] space-y-1.5"
+                >
                   <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#B69168]" />
-                    <h4 className="font-bold text-xs text-[#2C2721]">{dim.title}</h4>
+                    <CheckCircle2 className="w-4 h-4 text-[#9E7447] shrink-0" />
+                    <h4 className="font-semibold text-xs text-[#241F1A]">
+                      {dim.title}
+                    </h4>
                   </div>
-                  <p className="text-[11px] text-[#786F63] leading-relaxed">
+                  <p className="text-xs text-[#544C41] leading-relaxed">
                     {dim.desc}
                   </p>
                 </div>
               ))}
             </div>
           ) : (
-            <div className="space-y-3">
-              {tiers.map((tier, idx) => (
-                <div key={idx} className="flex flex-col sm:flex-row sm:items-center justify-between p-4 rounded-xl bg-[#F9F6F0] border border-[#E6DDCF] gap-3">
-                  <div className="flex items-center gap-3">
-                    <span className={`px-3 py-1 rounded-full text-xs font-bold ${tier.color}`}>
+            <div className="divide-y divide-[#EDE5D8]">
+              {tiers.map((tier) => (
+                <div
+                  key={tier.range}
+                  className="py-4 first:pt-0 last:pb-0 flex flex-col md:flex-row md:items-center justify-between gap-3"
+                >
+                  <div className="flex items-center gap-4 min-w-[240px]">
+                    <span className="font-mono-tabular text-sm font-semibold text-[#241F1A] w-16 shrink-0">
                       {tier.range}
                     </span>
-                    <span className="font-serif-gelasio font-bold text-[#2C2721] text-sm">
+                    <div className="flex-1 max-w-[110px] h-2 bg-[#F2ECE1] rounded-full overflow-hidden hidden sm:block">
+                      <div
+                        className={`h-full rounded-full ${tier.accent}`}
+                        style={{ width: tier.barWidth }}
+                      />
+                    </div>
+                    <span className="font-serif-gelasio font-bold text-[#241F1A] text-sm whitespace-nowrap">
                       {tier.label}
                     </span>
                   </div>
-                  <p className="text-xs text-[#786F63] sm:text-right max-w-md">
+                  <p className="text-xs sm:text-sm text-[#544C41] md:text-right max-w-lg leading-relaxed">
                     {tier.desc}
                   </p>
                 </div>

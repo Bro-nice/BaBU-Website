@@ -1,78 +1,64 @@
 import React from "react";
-import { BookX, Bot, UserX, AlertCircle } from "lucide-react";
 
 export const ProblemSection: React.FC = () => {
+  const frictionPoints = [
+    {
+      index: "01",
+      tag: "No Feedback Loop",
+      title: "You journal, yet patterns stay invisible",
+      body: "Pouring thoughts into a blank notebook creates a stack of unreviewed entries. Without thoughtful synthesis, subtle energy leaks and recurring triggers quietly repeat week after week.",
+    },
+    {
+      index: "02",
+      tag: "Zero Context Awareness",
+      title: "Habit checklists treat humans like machines",
+      body: "Rigid streak apps give you a cold zero if an unexpected family obligation or illness disrupts your schedule. That mechanical grading creates guilt instead of durable resilience.",
+    },
+    {
+      index: "03",
+      tag: "Missing Guidance",
+      title: "Raw tracking offers no concrete next step",
+      body: "Knowing you scrolled for two hours doesn't tell you how to restructure tomorrow morning. Real progress needs a calm, non-judgmental mentor that translates reflection into one realistic adjustment.",
+    },
+  ];
+
   return (
-    <section id="problem" className="py-18 sm:py-24 bg-[#F4EEE5] border-y border-[#E6DDCF]">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto space-y-3">
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#E6DDCF] text-[#5C5446] text-xs font-semibold uppercase tracking-wider">
-            <AlertCircle className="w-3.5 h-3.5 text-[#B69168]" />
-            <span>The Reality Check</span>
-          </div>
-          <h2 className="font-serif-gelasio text-3xl sm:text-4xl font-bold text-[#2C2721] tracking-tight">
-            The Problem: Lost Potential
-          </h2>
-          <p className="text-sm sm:text-base text-[#786F63] leading-relaxed">
-            Most students and ambitious individuals want to improve, but existing tools leave them stuck in repetitive, guilt-ridden cycles.
-          </p>
-        </div>
-
-        {/* 3 Core Friction Points from Gamma Slide 2 */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {/* Problem 1 */}
-          <div className="bg-[#FFFFFF] rounded-2xl p-7 border border-[#E6DDCF] shadow-xs flex flex-col justify-between space-y-4 hover:border-[#B69168] transition-colors">
-            <div className="space-y-4">
-              <div className="w-12 h-12 rounded-xl bg-[#F9F6F0] border border-[#E6DDCF] flex items-center justify-center text-[#B69168]">
-                <BookX className="w-6 h-6" />
-              </div>
-              <h3 className="font-serif-gelasio font-bold text-xl text-[#2C2721] leading-snug">
-                You journal but never see real growth
-              </h3>
-              <p className="text-xs sm:text-sm text-[#786F63] leading-relaxed">
-                Dumping thoughts into a blank notebook creates a graveyard of unreviewed pages. Without an analytical feedback loop, you miss hidden triggers and repeat identical mistakes week after week.
-              </p>
-            </div>
-            <div className="pt-4 border-t border-[#F4EEE5] text-[11px] font-semibold text-[#8E6B43] uppercase tracking-wider">
-              No Feedback Loop
-            </div>
+    <section
+      id="problem"
+      className="relative z-10 py-20 sm:py-28 bg-[#F2ECE1]/80 backdrop-blur-[2px] border-y border-[#E4DACA]"
+    >
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          {/* Left Sticky Editorial Thesis */}
+          <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-4">
+            <span className="text-xs font-semibold text-[#9E7447] tracking-wide block">
+              The Reality Check
+            </span>
+            <h2 className="font-serif-gelasio text-3xl sm:text-4xl font-bold text-[#241F1A] tracking-tight leading-tight">
+              Why existing reflection tools leave potential untapped
+            </h2>
+            <p className="text-sm sm:text-base text-[#544C41] leading-relaxed">
+              Most students and builders genuinely want to improve, yet rigid trackers reduce nuanced human days into binary pass-or-fail checkboxes.
+            </p>
           </div>
 
-          {/* Problem 2 */}
-          <div className="bg-[#FFFFFF] rounded-2xl p-7 border border-[#E6DDCF] shadow-xs flex flex-col justify-between space-y-4 hover:border-[#B69168] transition-colors">
-            <div className="space-y-4">
-              <div className="w-12 h-12 rounded-xl bg-[#F9F6F0] border border-[#E6DDCF] flex items-center justify-center text-[#B69168]">
-                <Bot className="w-6 h-6" />
+          {/* Right Editorial Numbered List */}
+          <div className="lg:col-span-7 bg-[#FFFFFF]/95 rounded-2xl border border-[#E4DACA] divide-y divide-[#EDE5D8] px-6 sm:px-8">
+            {frictionPoints.map((item) => (
+              <div key={item.index} className="py-7 sm:py-8 space-y-2.5">
+                <div className="flex items-center justify-between gap-4">
+                  <span className="font-mono-tabular text-xs font-semibold text-[#9E7447]">
+                    {item.index}. {item.tag}
+                  </span>
+                </div>
+                <h3 className="font-serif-gelasio font-bold text-xl sm:text-2xl text-[#241F1A] leading-snug">
+                  {item.title}
+                </h3>
+                <p className="text-sm text-[#544C41] leading-relaxed">
+                  {item.body}
+                </p>
               </div>
-              <h3 className="font-serif-gelasio font-bold text-xl text-[#2C2721] leading-snug">
-                Productivity apps feel robotic, not personal
-              </h3>
-              <p className="text-xs sm:text-sm text-[#786F63] leading-relaxed">
-                Standard habit trackers treat you like a machine. If an emergency strikes or you battle acute illness, they zero out your score with cold red strikes, causing shame rather than sustainable resilience.
-              </p>
-            </div>
-            <div className="pt-4 border-t border-[#F4EEE5] text-[11px] font-semibold text-[#8E6B43] uppercase tracking-wider">
-              Zero Context Awareness
-            </div>
-          </div>
-
-          {/* Problem 3 */}
-          <div className="bg-[#FFFFFF] rounded-2xl p-7 border border-[#E6DDCF] shadow-xs flex flex-col justify-between space-y-4 hover:border-[#B69168] transition-colors">
-            <div className="space-y-4">
-              <div className="w-12 h-12 rounded-xl bg-[#F9F6F0] border border-[#E6DDCF] flex items-center justify-center text-[#B69168]">
-                <UserX className="w-6 h-6" />
-              </div>
-              <h3 className="font-serif-gelasio font-bold text-xl text-[#2C2721] leading-snug">
-                No one's helping you become your best self
-              </h3>
-              <p className="text-xs sm:text-sm text-[#786F63] leading-relaxed">
-                True personal mastery requires an empathetic, non-judgmental mentor who can look at your entire day, celebrate genuine effort, spotlight subtle distractions, and offer a concrete next-day plan.
-              </p>
-            </div>
-            <div className="pt-4 border-t border-[#F4EEE5] text-[11px] font-semibold text-[#8E6B43] uppercase tracking-wider">
-              Missing Guidance
-            </div>
+            ))}
           </div>
         </div>
       </div>
