@@ -20,6 +20,7 @@ import {
   deleteEvaluationRecord,
   clearAllHistory,
 } from "./utils/scoreHelpers";
+import { evaluateLocally } from "./utils/clientEvaluator";
 
 export default function App() {
   const [journal, setJournal] = useState("");
@@ -37,7 +38,8 @@ export default function App() {
   }, []);
 
   const handleEvaluate = async () => {
-    if (!journal.trim() || journal.trim().length < 5) {
+    const trimmed = journal.trim();
+    if (!trimmed || trimmed.length < 5) {
       setError(
         "Please describe your day with a bit more detail (at least a few words)."
       );
@@ -48,28 +50,53 @@ export default function App() {
     setError(null);
 
     try {
-      const response = await fetch("/api/evaluate", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          journal: journal.trim(),
-          date,
-        }),
-      });
+      let data: EvaluationResponse;
 
-      const data = await response.json();
+      if (window.location.protocol === "file:") {
+        await new Promise((resolve) => setTimeout(resolve, 350));
+        data = evaluateLocally(trimmed, date);
+      } else {
+        try {
+          const response = await fetch("/api/evaluate", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              journal: trimmed,
+              date,
+            }),
+          });
 
-      if (!response.ok) {
-        throw new Error(
-          data.error || "Failed to evaluate your day. Please try again."
-        );
+          const contentType = response.headers.get("content-type") || "";
+          if (!contentType.includes("application/json")) {
+            // Static host (e.g. GitHub Pages) returned HTML 404/405
+            data = evaluateLocally(trimmed, date);
+          } else {
+            const json = await response.json();
+            if (!response.ok) {
+              throw new Error(
+                json.error || "Failed to evaluate your day. Please try again."
+              );
+            }
+            data = json;
+          }
+        } catch (fetchErr: any) {
+          // If backend endpoint is unreachable (static HTML hosting / offline), fall back cleanly
+          if (
+            fetchErr instanceof TypeError ||
+            fetchErr?.name === "SyntaxError"
+          ) {
+            data = evaluateLocally(trimmed, date);
+          } else {
+            throw fetchErr;
+          }
+        }
       }
 
       setCurrentEvaluation(data);
 
-      const savedRecord = saveEvaluationRecord(data, journal.trim(), date);
+      const savedRecord = saveEvaluationRecord(data, trimmed, date);
       setHistory((prev) => [
         savedRecord,
         ...prev.filter((p) => p.id !== savedRecord.id),
