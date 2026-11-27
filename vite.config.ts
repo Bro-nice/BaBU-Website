@@ -12,7 +12,9 @@ function exportStandaloneHtmlPlugin(): Plugin {
       if (!ctx.bundle) return html;
       return html
         .replace(/<!--\s*dev-file-redirect\s*-->[\s\S]*?<!--\s*\/dev-file-redirect\s*-->\s*/g, '')
-        .replace(/\.\/favicon-[a-zA-Z0-9_-]+\.ico/g, './favicon.ico');
+        .replace(/href="\/favicon\.ico"/g, 'href="./favicon.ico"')
+        .replace(/\.\/favicon-[a-zA-Z0-9_-]+\.ico/g, './favicon.ico')
+        .replace(/<script type="module" crossorigin>/g, '<script type="module">');
     },
     closeBundle() {
       const distIndex = path.resolve(__dirname, 'dist', 'index.html');
@@ -20,7 +22,8 @@ function exportStandaloneHtmlPlugin(): Plugin {
       if (fs.existsSync(distIndex)) {
         const html = fs
           .readFileSync(distIndex, 'utf8')
-          .replace(/\.\/favicon-[a-zA-Z0-9_-]+\.ico/g, './favicon.ico');
+          .replace(/<script type="module" crossorigin>/g, '<script type="module">');
+        fs.writeFileSync(distIndex, html, 'utf8');
         fs.writeFileSync(rootStandalone, html, 'utf8');
       }
     },

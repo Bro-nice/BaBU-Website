@@ -83,7 +83,17 @@ export function getSavedHistory(): DayRecord[] {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return [];
-    return JSON.parse(raw);
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter(
+      (item): item is DayRecord =>
+        item !== null &&
+        typeof item === "object" &&
+        typeof item.id === "string" &&
+        typeof item.score === "number" &&
+        typeof item.title === "string" &&
+        Array.isArray(item.improvements)
+    );
   } catch {
     return [];
   }
@@ -96,6 +106,9 @@ export function saveEvaluationRecord(
 ): DayRecord {
   const record: DayRecord = {
     ...evaluation,
+    improvements: Array.isArray(evaluation.improvements)
+      ? evaluation.improvements
+      : [],
     id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
     date,
     journal,
@@ -132,7 +145,37 @@ export function clearAllHistory(): void {
   }
 }
 
+export async function copyTextToClipboard(text: string): Promise<boolean> {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch {
+    // Fall through to execCommand fallback
+  }
+
+  try {
+    const textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.setAttribute("readonly", "");
+    textarea.style.position = "fixed";
+    textarea.style.opacity = "0";
+    textarea.style.pointerEvents = "none";
+    document.body.appendChild(textarea);
+    textarea.select();
+    const ok = document.execCommand("copy");
+    document.body.removeChild(textarea);
+    return ok;
+  } catch {
+    return false;
+  }
+}
+
 export function formatReportText(record: EvaluationResponse, date: string): string {
+  const improvements = Array.isArray(record.improvements)
+    ? record.improvements
+    : [];
   return `DayScore AI Reflection Report
 Date: ${date}
 Score: ${record.score}/100 ${record.emoji} (${getScoreTier(record.score).tierName})
@@ -145,7 +188,7 @@ Genuine Strength:
 ${record.strength}
 
 Actionable Improvements:
-${record.improvements.map((imp, idx) => `${idx + 1}. ${imp}`).join("\n")}
+${improvements.map((imp, idx) => `${idx + 1}. ${imp}`).join("\n")}
 
 Tomorrow's Challenge:
 ${record.tomorrow_challenge}

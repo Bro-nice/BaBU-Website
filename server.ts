@@ -9,7 +9,14 @@ dotenv.config();
 const app = express();
 const PORT = 3000;
 
-app.use(express.json());
+app.use(express.json({ limit: "256kb" }));
+app.use((err: any, _req: express.Request, res: express.Response, next: express.NextFunction) => {
+  if (err && err.type === "entity.parse.failed") {
+    res.status(400).json({ error: "Invalid JSON request body." });
+    return;
+  }
+  next(err);
+});
 
 // Lazy-initialized Gemini client
 let geminiClient: GoogleGenAI | null = null;
@@ -74,7 +81,7 @@ Effort and intentionality matter. A user who had a difficult day because of circ
 
 6. EMOJI GUIDELINES:
 - 90–100: 🔥 🎉 😄 🚀
-- 75–89: 😄 👍 ✨
+- 75–89: 😄 👍 ☀️
 - 60–74: 🙂 ⚡
 - 40–59: 😐 🌱
 - 0–39: 😕 💪 🌅
@@ -91,10 +98,28 @@ Must return valid JSON adhering strictly to:
 - encouragement: short supportive closing message communicating: "This is where you are today. You can improve from here."`;
 
 const CANDIDATE_MODELS = [
+  "gemini-4-hydrogen",
   "gemini-3.1-flash-lite",
-  "gemini-3.8-flash",
-  "gemini-flash-latest",
 ];
+
+const STAR_EMOJI_REGEX = /[\u2728\u{1F31F}\u2B50]/gu;
+
+function sleep(ms: number) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function isTransientError(err: any): boolean {
+  const status = err?.status ?? err?.code;
+  if (status === 503 || status === 429 || status === 500) return true;
+  const msg = String(err?.message || "").toLowerCase();
+  return (
+    msg.includes("503") ||
+    msg.includes("unavailable") ||
+    msg.includes("high demand") ||
+    msg.includes("resource_exhausted") ||
+    msg.includes("429")
+  );
+}
 
 // Helper to format API error messages cleanly
 function extractErrorMessage(err: any): string {
@@ -118,45 +143,6 @@ function extractErrorMessage(err: any): string {
   return err.message || "Failed to evaluate day. Please try again.";
 }
 
-// Graceful contextual fallback in case of complete AI API unavailability
-function generateHeuristicEvaluation(journal: string, date?: string) {
-  const lower = journal.toLowerCase();
-  const wordCount = journal.trim().split(/\s+/).length;
-
-  let baseScore = 65;
-  if (wordCount > 60) baseScore += 5;
-  if (lower.includes("studied") || lower.includes("worked") || lower.includes("finished") || lower.includes("completed")) baseScore += 8;
-  if (lower.includes("exercised") || lower.includes("gym") || lower.includes("walk") || lower.includes("run")) baseScore += 6;
-  if (lower.includes("helped") || lower.includes("family") || lower.includes("cooked")) baseScore += 5;
-  if (lower.includes("procrastinated") || lower.includes("scrolling") || lower.includes("wasted")) baseScore -= 7;
-  if (lower.includes("tired") || lower.includes("exhausted") || lower.includes("sick")) baseScore += 2; // Context-aware grace
-
-  const clampedScore = Math.max(25, Math.min(92, baseScore));
-
-  let emoji = "🙂";
-  let tierTitle = "Honest Reflection & Resilient Effort";
-  if (clampedScore >= 90) { emoji = "🔥"; tierTitle = "Exceptional Focus & Follow-Through"; }
-  else if (clampedScore >= 75) { emoji = "✨"; tierTitle = "Strong Intentional Progress"; }
-  else if (clampedScore >= 60) { emoji = "⚖️"; tierTitle = "Decent Effort with Growth Opportunities"; }
-  else if (clampedScore >= 40) { emoji = "🌱"; tierTitle = "Challenging Day with Foundations to Build On"; }
-  else { emoji = "💪"; tierTitle = "Difficult Day, Fresh Start Ahead"; }
-
-  return {
-    score: clampedScore,
-    emoji,
-    title: tierTitle,
-    summary: `You took the time to reflect honestly on your day (${date || "today"}). Across ${wordCount} words, your record reveals genuine effort and candid awareness of what went well and where friction arose.`,
-    strength: "High self-awareness and willingness to reflect honestly on both wins and distractions.",
-    improvements: [
-      "Identify your single most impactful priority before looking at morning notifications tomorrow.",
-      "Place your phone out of reach during your primary focus block.",
-      "Protect at least 20 minutes for restorative, non-screen downtime."
-    ],
-    tomorrow_challenge: "Complete your #1 priority task before checking social media or entertainment tomorrow.",
-    encouragement: "This is where you are today. You can improve from here."
-  };
-}
-
 // API routes
 app.get("/api/health", (_req, res) => {
   res.json({ status: "ok", service: "DayScore AI" });
@@ -164,7 +150,7 @@ app.get("/api/health", (_req, res) => {
 
 app.post("/api/evaluate", async (req, res) => {
   try {
-    const { journal, date } = req.body;
+    const { journal, date } = req.body ?? {};
 
     if (!journal || typeof journal !== "string" || journal.trim().length === 0) {
       res.status(400).json({ error: "Please enter a journal or reflection of your day." });
@@ -176,11 +162,12 @@ app.post("/api/evaluate", async (req, res) => {
       return;
     }
 
-    let ai: GoogleGenAI | null = null;
+    let ai: GoogleGenAI;
     try {
       ai = getGeminiClient();
     } catch (clientErr: any) {
-      console.warn("Gemini client initialization notice:", clientErr.message);
+      res.status(500).json({ error: extractErrorMessage(clientErr) });
+      return;
     }
 
     const promptText = `Date of reflection: ${date || "Today"}\n\nUser Daily Journal:\n${journal.trim()}`;
@@ -188,9 +175,12 @@ app.post("/api/evaluate", async (req, res) => {
     let lastError: any = null;
     let evaluationData: any = null;
 
-    if (ai) {
-      for (const modelName of CANDIDATE_MODELS) {
+    for (const modelName of CANDIDATE_MODELS) {
+      for (let attempt = 0; attempt < 2; attempt++) {
         try {
+          if (attempt > 0) {
+            await sleep(700 * attempt);
+          }
           console.log(`[DayScore AI] Attempting evaluation with model: ${modelName}`);
           const response = await ai.models.generateContent({
             model: modelName,
@@ -261,20 +251,25 @@ app.post("/api/evaluate", async (req, res) => {
 
           if (evaluationData && typeof evaluationData.summary === "string") {
             console.log(`[DayScore AI] Successfully evaluated day with ${modelName}`);
-            break; // Success!
+            break;
           }
         } catch (modelErr: any) {
           lastError = modelErr;
-          console.warn(`[DayScore AI] Model ${modelName} failed or unavailable:`, extractErrorMessage(modelErr));
-          // Continue to next candidate model
+          console.warn(`[DayScore AI] Model ${modelName} attempt ${attempt + 1} failed:`, extractErrorMessage(modelErr));
+          if (!isTransientError(modelErr)) {
+            break;
+          }
         }
       }
+      if (evaluationData) break;
     }
 
-    // If all candidate AI models failed (e.g., severe regional 503 spike or network partition), use contextual fallback
     if (!evaluationData) {
-      console.warn("[DayScore AI] All AI models currently unavailable. Falling back to resilient contextual evaluation.");
-      evaluationData = generateHeuristicEvaluation(journal, date);
+      const statusCode = isTransientError(lastError) ? 503 : (lastError?.status || 500);
+      res.status(typeof statusCode === "number" && statusCode >= 400 && statusCode < 600 ? statusCode : 500).json({
+        error: extractErrorMessage(lastError) || "DayScore AI is temporarily unavailable. Please try again in a moment.",
+      });
+      return;
     }
 
     // Ensure score is clamped 0 - 100 (and normalize if model returned a 1-10 scale)
@@ -288,9 +283,12 @@ app.post("/api/evaluate", async (req, res) => {
       evaluationData.score = 65;
     }
 
-    // Ensure emoji is non-empty
+    // Ensure emoji is non-empty and free of star emojis
+    if (typeof evaluationData.emoji === "string") {
+      evaluationData.emoji = evaluationData.emoji.replace(STAR_EMOJI_REGEX, "").trim();
+    }
     if (!evaluationData.emoji || typeof evaluationData.emoji !== "string") {
-      evaluationData.emoji = evaluationData.score >= 75 ? "✨" : "🙂";
+      evaluationData.emoji = evaluationData.score >= 75 ? "👍" : "🙂";
     }
 
     // Ensure improvements has 3-5 items

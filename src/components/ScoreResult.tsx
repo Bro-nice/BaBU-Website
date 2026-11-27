@@ -8,7 +8,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { EvaluationResponse } from "../types";
-import { getScoreTier, formatReportText } from "../utils/scoreHelpers";
+import { getScoreTier, formatReportText, copyTextToClipboard } from "../utils/scoreHelpers";
 
 interface ScoreResultProps {
   evaluation: EvaluationResponse;
@@ -28,12 +28,10 @@ export const ScoreResult: React.FC<ScoreResultProps> = ({
 
   const handleCopy = async () => {
     const text = formatReportText(evaluation, date);
-    try {
-      await navigator.clipboard.writeText(text);
+    const copiedOk = await copyTextToClipboard(text);
+    if (copiedOk) {
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
-    } catch {
-      // Fallback
     }
   };
 
@@ -179,7 +177,7 @@ export const ScoreResult: React.FC<ScoreResultProps> = ({
           </h5>
 
           <div className="divide-y divide-[#EDE5D8] bg-[#FAF7F2] rounded-xl border border-[#EDE5D8] px-4 sm:px-5">
-            {evaluation.improvements.map((improvement, index) => (
+            {(Array.isArray(evaluation.improvements) ? evaluation.improvements : []).map((improvement, index) => (
               <div
                 key={index}
                 className="flex items-start gap-3.5 py-3.5"

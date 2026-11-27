@@ -1,17 +1,17 @@
 import React, { useState } from "react";
 import { ExternalLink, Copy, Check } from "lucide-react";
 
+import { copyTextToClipboard } from "../utils/scoreHelpers";
+
 export const FinalCtaSection: React.FC = () => {
   const [copied, setCopied] = useState(false);
   const appUrl = "https://dayscore.ai.studio";
 
   const handleCopyUrl = async () => {
-    try {
-      await navigator.clipboard.writeText(appUrl);
+    const copiedOk = await copyTextToClipboard(appUrl);
+    if (copiedOk) {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
-    } catch {
-      // Fallback
     }
   };
 
