@@ -1,141 +1,160 @@
 import React, { useState } from "react";
-import { ArrowRight, ExternalLink, Target, ShieldCheck } from "lucide-react";
+import { ArrowRight, ExternalLink } from "lucide-react";
+import { soundFx } from "../utils/soundFx";
 
-interface PreviewScenario {
+interface ShowcasePreview {
   id: string;
   label: string;
-  dateLabel: string;
   score: number;
   emoji: string;
   tier: string;
   title: string;
   excerpt: string;
-  strength: string;
   challenge: string;
-  bars: { label: string; value: number }[];
 }
 
-const PREVIEW_SCENARIOS: PreviewScenario[] = [
+const SHOWCASE_PREVIEWS: ShowcasePreview[] = [
   {
-    id: "study",
-    label: "Study & Balance",
-    dateLabel: "Sample Reflection · Tuesday",
+    id: "balanced",
+    label: "Balanced",
     score: 84,
     emoji: "😄",
     tier: "Strong Day",
-    title: "Focused Deep Work with Restorative Recovery",
+    title: "Focused Deep Work with Restorative Balance",
     excerpt:
-      "Finished 3.5 hrs of organic chem, went for a 25-min walk, cooked dinner, and put my phone away before midnight.",
-    strength: "Protected morning focus before opening social apps.",
-    challenge: "Start the hardest practice set 15 minutes earlier tomorrow.",
-    bars: [
-      { label: "Intentionality", value: 88 },
-      { label: "Discipline", value: 80 },
-      { label: "Wellbeing", value: 86 },
-    ],
+      "Studied 4 hours, went for a run, helped out at home, and slept well without feeling burned out.",
+    challenge: "Begin tomorrow's priority block before checking notifications.",
+  },
+  {
+    id: "detour",
+    label: "Detour",
+    score: 73,
+    emoji: "🙂",
+    tier: "Decent Day",
+    title: "Resilient Effort Through Unexpected Detours",
+    excerpt:
+      "Had to accompany a sick relative to the clinic all afternoon, then salvaged 30 quiet minutes of review.",
+    challenge: "Keep tomorrow's opening 20 minutes light to re-enter flow.",
   },
   {
     id: "recovery",
-    label: "High Adversity",
-    dateLabel: "Sample Reflection · Friday",
-    score: 72,
-    emoji: "🙂",
-    tier: "Decent Day",
-    title: "Resilient Effort Through Unexpected Circumstances",
+    label: "Rest",
+    score: 80,
+    emoji: "👍",
+    tier: "Strong Day",
+    title: "Intentional Recovery Before Exhaustion",
     excerpt:
-      "Had to take my mother to the clinic for 4 hours. Missed the gym, but still sent my project update and slept early.",
-    strength: "Showed up for family without spiraling into guilt.",
-    challenge: "Take a 20-minute morning walk to reset your baseline energy.",
-    bars: [
-      { label: "Intentionality", value: 76 },
-      { label: "Effort vs. Load", value: 85 },
-      { label: "Wellbeing", value: 64 },
-    ],
+      "Stepped away from screens after a demanding week, slept 8.5 hours, walked outside, and cooked dinner.",
+    challenge: "Carry this restored clarity into one 45-minute morning session.",
   },
 ];
 
 export const HeroSection: React.FC = () => {
   const [activeIdx, setActiveIdx] = useState(0);
-  const scenario = PREVIEW_SCENARIOS[activeIdx];
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
+  const preview = SHOWCASE_PREVIEWS[activeIdx];
 
   const radius = 38;
   const circumference = 2 * Math.PI * radius;
-  const dashOffset = circumference - (scenario.score / 100) * circumference;
+  const dashOffset = circumference - (preview.score / 100) * circumference;
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (prefersReduced) return;
+
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    setTilt({
+      rx: Number((-y * 5).toFixed(2)),
+      ry: Number((x * 5).toFixed(2)),
+    });
+  };
 
   return (
-    <section className="relative pt-14 pb-20 sm:pt-20 sm:pb-28 overflow-hidden">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-          {/* Left Column: Editorial Proposition (7 cols) */}
-          <div className="lg:col-span-7 space-y-7 text-left">
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-[#665D50]">
-              <span className="text-[#9E7447] font-semibold">
-                BaBU Daily Reflection Companion
-              </span>
-              <span aria-hidden="true">·</span>
-              <span>
-                Created by <strong className="text-[#241F1A] font-semibold">Aarogya Parajuli</strong>
-              </span>
-            </div>
+    <section
+      id="horizon"
+      className="relative pt-20 pb-24 sm:pt-28 sm:pb-36 overflow-hidden"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[720px] h-[360px] rounded-full bg-[#7C5CE0]/15 blur-[130px]"
+      />
 
-            <div className="space-y-4">
-              <h1 className="font-serif-gelasio text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#241F1A] leading-[1.08]">
-                Reflect honestly. Score the whole day. Grow steadily.
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-12 items-center">
+          {/* Left Column: Minimal Editorial Hero */}
+          <div className="lg:col-span-7 space-y-8 text-left">
+            <p className="text-xs font-medium text-[#B8AED8]">
+              BaBU.DayScore · Crafted by{" "}
+              <strong className="text-[#F7F4FF] font-semibold">
+                Aarogya Parajuli
+              </strong>
+            </p>
+
+            <div className="space-y-5">
+              <h1 className="font-serif-gelasio text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#F7F4FF] leading-[1.06]">
+                One honest score for the whole story of your day.
               </h1>
-              <p className="text-base sm:text-lg text-[#544C41] max-w-xl leading-relaxed">
-                Turn unfiltered evening thoughts into clear, supportive self-improvement. BaBU evaluates your day as one complete unit—weighing effort, circumstances, rest, and discipline with zero judgment.
+              <p className="text-base sm:text-lg text-[#C9BFE6] max-w-xl leading-relaxed">
+                Your day is more than a checklist. BaBU.DayScore reads your unfiltered reflection—weighing effort, circumstances, rest, and discipline—to guide steady growth without shame.
               </p>
             </div>
 
-            {/* Primary & Secondary Actions */}
-            <div className="flex flex-col sm:flex-row sm:items-center gap-4 pt-1">
-              <a
-                href="#demo"
-                className="min-h-[48px] px-7 py-3.5 rounded-xl text-sm font-semibold bg-[#241F1A] text-[#FAF7F2] hover:bg-[#9E7447] transition-colors shadow-sm inline-flex items-center justify-center gap-2.5 whitespace-nowrap"
-              >
-                <span>Try Live Sandbox</span>
-                <ArrowRight className="w-4 h-4" />
-              </a>
-
+            <div className="flex flex-col sm:flex-row sm:items-center gap-5 pt-2">
               <a
                 href="https://dayscore.ai.studio"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-h-[48px] px-6 py-3.5 rounded-xl text-sm font-semibold bg-[#FFFFFF]/85 text-[#241F1A] hover:bg-[#F2ECE1] transition-colors border border-[#DFD4C1] inline-flex items-center justify-center gap-2 whitespace-nowrap"
+                onClick={() => soundFx.playDiscover()}
+                className="min-h-[48px] px-7 py-3.5 rounded-xl text-sm font-semibold bg-[#F5F2FF] text-[#120E22] hover:bg-[#DDD6FE] transition-colors inline-flex items-center justify-center gap-2.5 whitespace-nowrap"
               >
-                <span>Open dayscore.ai.studio</span>
-                <ExternalLink className="w-4 h-4 text-[#9E7447]" />
+                <span>Explore BaBU.DayScore</span>
+                <ExternalLink className="w-4 h-4 text-[#5B3FD1]" />
               </a>
-            </div>
 
-            {/* Unboxed Metadata Guarantee Line */}
-            <div className="pt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#665D50]">
-              <span>Free forever</span>
-              <span aria-hidden="true">·</span>
-              <span>Whole-context evaluation</span>
-              <span aria-hidden="true">·</span>
-              <span>Zero-shame coaching</span>
+              <a
+                href="#context-lens"
+                onClick={() => soundFx.playStep()}
+                className="inline-flex items-center justify-center gap-2 text-sm font-medium text-[#C4B5FD] hover:text-[#FFFFFF] transition-colors whitespace-nowrap"
+              >
+                <span>Explore the journey</span>
+                <ArrowRight className="w-4 h-4" />
+              </a>
             </div>
           </div>
 
-          {/* Right Column: Interactive Sample Evaluation Card (5 cols) */}
-          <div className="lg:col-span-5">
-            <div className="bg-[#FFFFFF]/95 backdrop-blur-sm rounded-2xl border border-[#E4DACA] shadow-sm p-6 sm:p-7 space-y-5">
-              {/* Interactive Scenario Switcher */}
-              <div className="flex items-center justify-between gap-3 pb-4 border-b border-[#EDE5D8]">
-                <span className="text-xs font-medium text-[#665D50]">
-                  Live Preview
-                </span>
-                <div className="inline-flex p-1 bg-[#F2ECE1] rounded-lg border border-[#E4DACA]">
-                  {PREVIEW_SCENARIOS.map((item, idx) => (
+          {/* Right Column: Minimalist 3D-Tilt Lavender Preview */}
+          <div
+            className="lg:col-span-5"
+            style={{ perspective: "1100px" }}
+            onMouseMove={handleMouseMove}
+            onMouseLeave={() => setTilt({ rx: 0, ry: 0 })}
+          >
+            <div
+              className="bg-[#151029]/90 backdrop-blur-md rounded-2xl border border-[#A78BFA]/20 p-7 sm:p-8 space-y-6 transition-transform duration-200 ease-out"
+              style={{
+                transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
+              }}
+            >
+              {/* Clean Segmented Switcher */}
+              <div className="flex items-center justify-between gap-3 pb-4 border-b border-[#A78BFA]/12">
+                <span className="text-xs text-[#A79BC8]">Preview</span>
+                <div className="inline-flex p-1 bg-[#0D091A] rounded-lg border border-[#A78BFA]/15">
+                  {SHOWCASE_PREVIEWS.map((item, idx) => (
                     <button
                       key={item.id}
                       type="button"
-                      onClick={() => setActiveIdx(idx)}
+                      onClick={() => {
+                        soundFx.playStep();
+                        setActiveIdx(idx);
+                      }}
                       className={`px-3 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
                         activeIdx === idx
-                          ? "bg-[#FFFFFF] text-[#241F1A] shadow-2xs"
-                          : "text-[#665D50] hover:text-[#241F1A]"
+                          ? "bg-[#7C5CE0] text-[#FFFFFF]"
+                          : "text-[#A79BC8] hover:text-[#F5F2FF]"
                       }`}
                     >
                       {item.label}
@@ -152,16 +171,16 @@ export const HeroSection: React.FC = () => {
                       cx="48"
                       cy="48"
                       r={radius}
-                      stroke="#EDE5D8"
-                      strokeWidth="7"
+                      stroke="rgba(167, 139, 250, 0.15)"
+                      strokeWidth="6"
                       fill="transparent"
                     />
                     <circle
                       cx="48"
                       cy="48"
                       r={radius}
-                      stroke="#9E7447"
-                      strokeWidth="7"
+                      stroke="#A78BFA"
+                      strokeWidth="6"
                       strokeDasharray={circumference}
                       strokeDashoffset={dashOffset}
                       strokeLinecap="round"
@@ -170,71 +189,46 @@ export const HeroSection: React.FC = () => {
                     />
                   </svg>
                   <div className="absolute inset-0 flex flex-col items-center justify-center">
-                    <span className="font-serif-gelasio text-2xl font-bold text-[#241F1A] tabular-nums leading-none">
-                      {scenario.score}
+                    <span className="font-serif-gelasio text-2xl font-bold text-[#F7F4FF] tabular-nums leading-none">
+                      {preview.score}
                     </span>
-                    <span className="text-[10px] text-[#665D50] mt-0.5 tabular-nums">
+                    <span className="text-[10px] text-[#A79BC8] mt-0.5 tabular-nums">
                       / 100
                     </span>
                   </div>
                 </div>
 
                 <div className="space-y-1 min-w-0">
-                  <div className="flex items-center gap-2 text-xs text-[#9E7447] font-semibold">
-                    <span>{scenario.tier}</span>
+                  <div className="flex items-center gap-2 text-xs text-[#C4B5FD] font-semibold">
+                    <span>{preview.tier}</span>
                     <span aria-hidden="true">·</span>
-                    <span role="img" aria-label="mood">
-                      {scenario.emoji}
+                    <span role="img" aria-label={preview.tier}>
+                      {preview.emoji}
                     </span>
                   </div>
-                  <h2 className="font-serif-gelasio font-bold text-base sm:text-lg text-[#241F1A] leading-snug">
-                    {scenario.title}
+                  <h2 className="font-serif-gelasio font-bold text-lg text-[#F7F4FF] leading-snug">
+                    {preview.title}
                   </h2>
-                  <p className="text-xs text-[#665D50]">
-                    {scenario.dateLabel}
-                  </p>
                 </div>
               </div>
 
-              {/* Journal Excerpt */}
-              <p className="text-xs text-[#544C41] bg-[#FAF7F2] p-3.5 rounded-xl border border-[#EDE5D8] leading-relaxed italic">
-                "{scenario.excerpt}"
+              <p className="text-xs sm:text-sm text-[#D5CCE8] leading-relaxed italic">
+                "{preview.excerpt}"
               </p>
 
-              {/* Contextual Signal Bars */}
-              <div className="space-y-2.5 pt-1">
-                {scenario.bars.map((bar) => (
-                  <div key={bar.label} className="space-y-1">
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="text-[#544C41] font-medium">{bar.label}</span>
-                      <span className="font-mono-tabular text-[#241F1A] font-medium">
-                        {bar.value}%
-                      </span>
-                    </div>
-                    <div className="h-1.5 w-full bg-[#EDE5D8] rounded-full overflow-hidden">
-                      <div
-                        className="h-full bg-[#9E7447] rounded-full transition-all duration-500 ease-out"
-                        style={{ width: `${bar.value}%` }}
-                      />
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              {/* Tomorrow's Challenge Preview */}
-              <div className="pt-4 border-t border-[#EDE5D8] space-y-2">
-                <div className="flex items-start gap-2.5 text-xs">
-                  <ShieldCheck className="w-4 h-4 text-[#15803D] shrink-0 mt-0.5" />
-                  <p className="text-[#3A332A]">
-                    <strong className="font-semibold">Strength:</strong> {scenario.strength}
-                  </p>
-                </div>
-                <div className="flex items-start gap-2.5 text-xs">
-                  <Target className="w-4 h-4 text-[#9E7447] shrink-0 mt-0.5" />
-                  <p className="text-[#3A332A]">
-                    <strong className="font-semibold">Tomorrow:</strong> {scenario.challenge}
-                  </p>
-                </div>
+              <div className="pt-4 border-t border-[#A78BFA]/12 flex items-center justify-between gap-4 text-xs">
+                <span className="text-[#B8AED8] line-clamp-1">
+                  Next: {preview.challenge}
+                </span>
+                <a
+                  href="https://dayscore.ai.studio"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-[#C4B5FD] hover:text-[#FFFFFF] inline-flex items-center gap-1 shrink-0 transition-colors"
+                >
+                  <span>Try App</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </a>
               </div>
             </div>
           </div>

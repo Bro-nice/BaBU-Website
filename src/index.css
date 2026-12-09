@@ -8,8 +8,8 @@
   }
 
   body {
-    background-color: #FAF7F2;
-    color: #3A332A;
+    background-color: #0B0816;
+    color: #F5F2FF;
     line-height: 1.6;
   }
 
@@ -18,8 +18,8 @@
   }
 
   ::selection {
-    background-color: #9E7447;
-    color: #ffffff;
+    background-color: #7C5CE0;
+    color: #FFFFFF;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -49,4 +49,21 @@
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+.lavender-grid-surface {
+  background-image:
+    linear-gradient(to right, rgba(167, 139, 250, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(167, 139, 250, 0.065) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+@keyframes orbit-dash {
+  to {
+    stroke-dashoffset: -36;
+  }
+}
+
+.animate-orbit-dash {
+  animation: orbit-dash 2.4s linear infinite;
 }

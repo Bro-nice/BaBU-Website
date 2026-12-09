@@ -145,7 +145,7 @@ function extractErrorMessage(err: any): string {
 
 // API routes
 app.get("/api/health", (_req, res) => {
-  res.json({ status: "ok", service: "DayScore AI" });
+  res.json({ status: "ok", service: "BaBU.DayScore" });
 });
 
 app.post("/api/evaluate", async (req, res) => {
@@ -311,6 +311,9 @@ app.post("/api/evaluate", async (req, res) => {
 
 async function startServer() {
   if (process.env.NODE_ENV !== "production") {
+    app.get("/googlee831b107f0ed353c.html", (_req, res) => {
+      res.sendFile(path.join(process.cwd(), "public", "googlee831b107f0ed353c.html"));
+    });
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: "spa",

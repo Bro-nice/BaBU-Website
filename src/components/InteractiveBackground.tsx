@@ -1,13 +1,21 @@
 import React, { useEffect, useRef } from "react";
 
-interface Particle {
+interface AmbientMote {
   x: number;
   y: number;
   vx: number;
   vy: number;
   radius: number;
-  baseRadius: number;
-  color: string;
+  alpha: number;
+  phase: number;
+}
+
+interface HarmonicRipple {
+  x: number;
+  y: number;
+  radius: number;
+  maxRadius: number;
+  alpha: number;
 }
 
 export const InteractiveBackground: React.FC = () => {
@@ -24,10 +32,12 @@ export const InteractiveBackground: React.FC = () => {
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    let animationFrameId: number;
+    let animationFrameId = 0;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
     let width = window.innerWidth;
     let height = window.innerHeight;
+    let tick = 0;
+    let scrollY = window.scrollY || 0;
 
     const setCanvasSize = () => {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -48,31 +58,28 @@ export const InteractiveBackground: React.FC = () => {
       targetX: width / 2,
       targetY: height / 2,
       isHovered: false,
-      radius: 170,
+      radius: 220,
     };
 
-    const colors = [
-      "rgba(158, 116, 71, 0.36)",
-      "rgba(182, 141, 94, 0.28)",
-      "rgba(196, 175, 149, 0.28)",
-      "rgba(122, 86, 46, 0.22)",
-    ];
+    const moteCount = Math.min(Math.floor((width * height) / 42000), 28);
+    const motes: AmbientMote[] = [];
+    const ripples: HarmonicRipple[] = [];
 
-    const particleCount = Math.min(Math.floor((width * height) / 24000), 48);
-    const particles: Particle[] = [];
-
-    for (let i = 0; i < particleCount; i++) {
-      const radius = Math.random() * 2.2 + 1.1;
-      particles.push({
+    for (let i = 0; i < moteCount; i++) {
+      motes.push({
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.35,
-        vy: (Math.random() - 0.5) * 0.35,
-        radius,
-        baseRadius: radius,
-        color: colors[Math.floor(Math.random() * colors.length)],
+        vx: (Math.random() - 0.5) * 0.22,
+        vy: (Math.random() - 0.5) * 0.22,
+        radius: Math.random() * 1.4 + 0.9,
+        alpha: 0.18 + Math.random() * 0.24,
+        phase: Math.random() * Math.PI * 2,
       });
     }
+
+    const handleScroll = () => {
+      scrollY = window.scrollY || 0;
+    };
 
     const handleMouseMove = (e: MouseEvent) => {
       mouse.targetX = e.clientX;
@@ -96,127 +103,125 @@ export const InteractiveBackground: React.FC = () => {
 
     const handleClick = (e: MouseEvent) => {
       if (prefersReducedMotion) return;
-      const clickX = e.clientX;
-      const clickY = e.clientY;
-      for (const p of particles) {
-        const dx = p.x - clickX;
-        const dy = p.y - clickY;
-        const dist = Math.hypot(dx, dy);
-        if (dist < 200) {
-          const force = (200 - dist) / 200;
-          const angle = Math.atan2(dy, dx);
-          p.vx += Math.cos(angle) * force * 2.2;
-          p.vy += Math.sin(angle) * force * 2.2;
-        }
-      }
+      ripples.push({
+        x: e.clientX,
+        y: e.clientY,
+        radius: 10,
+        maxRadius: 130,
+        alpha: 0.28,
+      });
+      if (ripples.length > 4) ripples.shift();
     };
 
+    window.addEventListener("scroll", handleScroll, { passive: true });
     window.addEventListener("mousemove", handleMouseMove, { passive: true });
     window.addEventListener("touchmove", handleTouchMove, { passive: true });
     window.addEventListener("mouseleave", handleMouseLeave);
     window.addEventListener("click", handleClick);
     window.addEventListener("resize", setCanvasSize);
 
-    const drawStaticOrFrame = () => {
+    const drawSubtleHorizons = () => {
+      ctx.save();
+      const parallaxX = (mouse.x - width / 2) * 0.012;
+      const parallaxY = (mouse.y - height / 2) * 0.012;
+      const scrollShift = scrollY * 0.05;
+
+      for (let band = 0; band < 2; band++) {
+        const baseY =
+          height * (0.34 + band * 0.34) -
+          (scrollShift % (height * 0.4)) * 0.2 +
+          parallaxY * (band + 1) * 0.35;
+        ctx.strokeStyle = "rgba(196, 181, 253, 0.075)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        for (let x = -40; x <= width + 40; x += 56) {
+          const wave =
+            Math.sin(x * 0.0032 + tick * 0.003 + band * 1.8 + scrollY * 0.0008) *
+            24;
+          const y = baseY + wave;
+          if (x === -40) ctx.moveTo(x + parallaxX, y);
+          else ctx.lineTo(x + parallaxX, y);
+        }
+        ctx.stroke();
+      }
+      ctx.restore();
+    };
+
+    const render = () => {
+      tick += 1;
       mouse.x += (mouse.targetX - mouse.x) * 0.08;
       mouse.y += (mouse.targetY - mouse.y) * 0.08;
 
       ctx.clearRect(0, 0, width, height);
 
+      drawSubtleHorizons();
+
+      // Soft minimalist lavender cursor glow
       if (mouse.isHovered && !prefersReducedMotion) {
-        const glowGrad = ctx.createRadialGradient(
+        const glow = ctx.createRadialGradient(
           mouse.x,
           mouse.y,
           0,
           mouse.x,
           mouse.y,
-          mouse.radius * 1.4
+          mouse.radius
         );
-        glowGrad.addColorStop(0, "rgba(182, 141, 94, 0.08)");
-        glowGrad.addColorStop(0.5, "rgba(158, 116, 71, 0.03)");
-        glowGrad.addColorStop(1, "rgba(250, 247, 242, 0)");
-        ctx.fillStyle = glowGrad;
+        glow.addColorStop(0, "rgba(167, 139, 250, 0.1)");
+        glow.addColorStop(0.55, "rgba(124, 92, 224, 0.035)");
+        glow.addColorStop(1, "rgba(11, 8, 22, 0)");
+        ctx.fillStyle = glow;
         ctx.beginPath();
-        ctx.arc(mouse.x, mouse.y, mouse.radius * 1.4, 0, Math.PI * 2);
+        ctx.arc(mouse.x, mouse.y, mouse.radius, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
+      // Delicate harmonic click ripples
+      for (let r = ripples.length - 1; r >= 0; r--) {
+        const rip = ripples[r];
+        rip.radius += 2.4;
+        rip.alpha *= 0.955;
 
-        if (!prefersReducedMotion) {
-          p.vx *= 0.985;
-          p.vy *= 0.985;
-
-          const speed = Math.hypot(p.vx, p.vy);
-          if (speed < 0.22) {
-            p.vx += (Math.random() - 0.5) * 0.04;
-            p.vy += (Math.random() - 0.5) * 0.04;
-          }
-
-          p.x += p.vx;
-          p.y += p.vy;
-
-          if (p.x < -10) p.x = width + 10;
-          else if (p.x > width + 10) p.x = -10;
-          if (p.y < -10) p.y = height + 10;
-          else if (p.y > height + 10) p.y = -10;
-
-          const dx = p.x - mouse.x;
-          const dy = p.y - mouse.y;
-          const dist = Math.hypot(dx, dy);
-
-          if (dist < mouse.radius) {
-            const angle = Math.atan2(dy, dx);
-            const force = (mouse.radius - dist) / mouse.radius;
-            p.vx += Math.cos(angle) * force * 0.28;
-            p.vy += Math.sin(angle) * force * 0.28;
-            p.radius = p.baseRadius + force * 1.4;
-          } else {
-            p.radius = p.baseRadius;
-          }
-
-          if (dist < 115) {
-            const mouseLineAlpha = (1 - dist / 115) * 0.2;
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(mouse.x, mouse.y);
-            ctx.strokeStyle = `rgba(158, 116, 71, ${mouseLineAlpha})`;
-            ctx.lineWidth = 0.75;
-            ctx.stroke();
-          }
-        }
-
+        ctx.save();
+        ctx.strokeStyle = `rgba(196, 181, 253, ${rip.alpha})`;
+        ctx.lineWidth = 1;
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fillStyle = p.color;
-        ctx.fill();
+        ctx.arc(rip.x, rip.y, rip.radius, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
 
-        for (let j = i + 1; j < particles.length; j++) {
-          const p2 = particles[j];
-          const distBetween = Math.hypot(p.x - p2.x, p.y - p2.y);
-          const maxDist = 135;
-
-          if (distBetween < maxDist) {
-            const lineAlpha = (1 - distBetween / maxDist) * 0.16;
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(p2.x, p2.y);
-            ctx.strokeStyle = `rgba(158, 116, 71, ${lineAlpha})`;
-            ctx.lineWidth = 0.7;
-            ctx.stroke();
-          }
+        if (rip.radius >= rip.maxRadius || rip.alpha < 0.01) {
+          ripples.splice(r, 1);
         }
+      }
+
+      // Quiet drifting motes
+      for (const m of motes) {
+        if (!prefersReducedMotion) {
+          m.x += m.vx;
+          m.y += m.vy;
+
+          if (m.x < -10) m.x = width + 10;
+          else if (m.x > width + 10) m.x = -10;
+          if (m.y < -10) m.y = height + 10;
+          else if (m.y > height + 10) m.y = -10;
+        }
+
+        const pulse = Math.sin(tick * 0.025 + m.phase) * 0.06;
+        ctx.beginPath();
+        ctx.arc(m.x, m.y, m.radius, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(196, 181, 253, ${Math.max(0.08, m.alpha + pulse)})`;
+        ctx.fill();
       }
 
       if (!prefersReducedMotion) {
-        animationFrameId = requestAnimationFrame(drawStaticOrFrame);
+        animationFrameId = requestAnimationFrame(render);
       }
     };
 
-    drawStaticOrFrame();
+    render();
 
     return () => {
+      window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("mousemove", handleMouseMove);
       window.removeEventListener("touchmove", handleTouchMove);
       window.removeEventListener("mouseleave", handleMouseLeave);
