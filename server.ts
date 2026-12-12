@@ -314,6 +314,9 @@ async function startServer() {
     app.get("/googlee831b107f0ed353c.html", (_req, res) => {
       res.sendFile(path.join(process.cwd(), "public", "googlee831b107f0ed353c.html"));
     });
+    app.get("/dayscore.html", (_req, res) => {
+      res.sendFile(path.join(process.cwd(), "dayscore.html"));
+    });
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: "spa",

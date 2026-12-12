@@ -19,12 +19,15 @@ function exportStandaloneHtmlPlugin(): Plugin {
     closeBundle() {
       const distIndex = path.resolve(__dirname, 'dist', 'index.html');
       const rootStandalone = path.resolve(__dirname, 'dayscore.html');
+      const distStandalone = path.resolve(__dirname, 'dist', 'dayscore.html');
       if (fs.existsSync(distIndex)) {
         const html = fs
           .readFileSync(distIndex, 'utf8')
           .replace(/<script type="module" crossorigin>/g, '<script type="module">');
         fs.writeFileSync(distIndex, html, 'utf8');
-        fs.writeFileSync(rootStandalone, html, 'utf8');
+      }
+      if (fs.existsSync(rootStandalone)) {
+        fs.copyFileSync(rootStandalone, distStandalone);
       }
     },
   };
