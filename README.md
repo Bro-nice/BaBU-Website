@@ -1,5 +1,12 @@
 # BaBU Website
 
+
+
+<p align="center">
+</p>
+<p align="center"><img width="155" height="155" alt="Futuristic Orbital Emblem in Space siulittaas" src="https://github.com/user-attachments/assets/b8bfde5a-5099-4cbb-97cd-bf6729228d12" />
+</p>
+
 **A different perspective on every day.**
 
 BaBU is the official landing page for **[BaBU.DayScore](https://dayscore.ai.studio)** — an intelligent daily reflection companion that helps people understand their entire day, recognize their efforts, and make meaningful improvements. Rather than treating life as a checklist, DayScore considers the bigger picture: productivity, rest, personal circumstances, and consistency.
